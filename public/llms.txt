@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 74 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 75 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 74 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 75 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 74 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 75 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 74 Articles)
+## Published Masterclasses & Editorial Guides (All 75 Articles)
+
+- [The Heirloom Zardozi Preservation & Steam Protocol: Protecting Pure Katan Silk, Velvet & Metallic Bullion From Tarnish, Humidity & Western Dry-Cleaners](https://sartor.pk/blog/heirloom-zardozi-bridal-lehenga-preservation-steam-care-guide) *(Bridal Masterclass)*: Preserve a custom Pakistani zardozi bridal lehenga by avoiding chemical 'perc' dry-cleaners, plastic vinyl garment covers, cardboard boxes, and heavy closet hangers. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar recommends wrapping bullion flat in acid-free unbuffered tissue inside breathable unbleached cotton malmal, detaching can-can hoops, steaming solely across the reverse 60 GSM Habotai silk lining, and archiving measurements on app.sartor.pk for easy future resizing under 10/30/30/30 milestones.
 
 - [The Peplum & Farshi Gharara Equilibrium: Sculpting Waist-Seam Placement, Horsehair Flounces & Knee-Joint Gote Proportions Without Midsection Bulk](https://sartor.pk/blog/peplum-farshi-gharara-lehenga-proportion-tailoring-guide) *(Bridal Masterclass)*: A Pakistani bridal peplum and farshi gharara looks tailored rather than boxy when the waist break sits 0.5–1.0 inch above your narrowest waist, the lower gharara yoke lies flush without extra gathering, and the peplum hem terminates 3.5–5.5 inches above the gote knee band. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar supports heavy dabka flounces with 25mm braided horsehair, preserves 1.5–2.0-inch internal margins, and calibrates exact patella geometry via 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
