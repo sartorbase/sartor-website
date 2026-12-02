@@ -54,7 +54,7 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-# Sitemaps, Syndication Feeds & Machine-Readable Knowledge (Updated 2026-12-01 — 77 Guides)
+# Sitemaps, Syndication Feeds & Machine-Readable Knowledge (Updated 2026-12-02 — 78 Guides)
 Allow: /blog/
 Allow: /sitemap.xml
 Allow: /rss.xml

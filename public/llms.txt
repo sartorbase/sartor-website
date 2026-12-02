@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 77 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 78 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 77 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 78 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 77 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 78 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 77 Articles)
+## Published Masterclasses & Editorial Guides (All 78 Articles)
+
+- [The Architectural Silk Kaftan Blueprint: Sculpting Internal Waist-Ties, Balanced Zardozi Necklines & Zero-Sag Drape for Baat Pakki, Dholki & Eid](https://sartor.pk/blog/bespoke-pakistani-silk-kaftan-baat-pakki-resort-formal-guide) *(Bridal Masterclass)*: A tailored Pakistani luxury silk kaftan avoids tent-like bulk and backward neck choking through anatomical shoulder slope cutting, a concealed interior waist-cinching track stitched inside the 60 GSM Habotai slip, and diagonal wrist tapering rather than flat 'free-size' rectangles. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar balances kora-dabka neckline weight across 100 GSM pure Katan silk, preserves 1.5–2.0-inch internal margins, and logs 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Real Glass Sheesha & Resham Mehndi Blueprint: Stopping Mirror Cracks, Dupatta Snags & Foil Peeling on Overseas Bridal Lehengas](https://sartor.pk/blog/sheesha-mirror-work-mehndi-lehenga-tailoring-guide) *(Bridal Masterclass)*: A high-authority Pakistani sheesha mirror-work Mehndi lehenga relies on hand-beveled real silvered glass locked inside tight silk resham rings rather than glued plastic foil. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar mounts sheesha onto 100 GSM pure Katan silk, shields dupatta and skin contact zones with mirror-free scye cuffs and silk palta borders, builds 3-tier canvas waistbands plus 1.5–2.0-inch clear seam reserves, and records 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
