@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 78 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 79 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 78 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 79 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 78 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 79 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 78 Articles)
+## Published Masterclasses & Editorial Guides (All 79 Articles)
+
+- [The Bias-Cut Churidar, Dhaka Pajama & Farshi Shalwar Blueprint: Sculpting Oorab Ankle Churis, Knee Ease & Parabolic Crotch Geometry](https://sartor.pk/blog/pakistani-churidar-dhaka-pajama-farshi-shalwar-tailoring-guide) *(Bespoke Tailoring)*: A razor-clean Pakistani pure silk churidar stacks uniformly without ripping only when cut at true 45-degree diagonal oorab bias rather than straight warp grainline, paired with a parabolic U-curve crotch fork and invisible inner-ankle silk zippers. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar builds bespoke churidars, Dhaka pajamas, and farshi shalwars on 100 GSM Katan silk with 1.5–2.0-inch internal margins, logging 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Architectural Silk Kaftan Blueprint: Sculpting Internal Waist-Ties, Balanced Zardozi Necklines & Zero-Sag Drape for Baat Pakki, Dholki & Eid](https://sartor.pk/blog/bespoke-pakistani-silk-kaftan-baat-pakki-resort-formal-guide) *(Bridal Masterclass)*: A tailored Pakistani luxury silk kaftan avoids tent-like bulk and backward neck choking through anatomical shoulder slope cutting, a concealed interior waist-cinching track stitched inside the 60 GSM Habotai slip, and diagonal wrist tapering rather than flat 'free-size' rectangles. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar balances kora-dabka neckline weight across 100 GSM pure Katan silk, preserves 1.5–2.0-inch internal margins, and logs 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
