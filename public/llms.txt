@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 80 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 81 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 80 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 81 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 80 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 81 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 80 Articles)
+## Published Masterclasses & Editorial Guides (All 81 Articles)
+
+- [The Groom's Nikah & Mehndi Couture Blueprint: Engineering Opaque Mulberry Silk Kurtas, Gusseted Aligarhi Pajamas & Non-Slip Jamawar Shawls](https://sartor.pk/blog/pakistani-groom-nikah-mehndi-kurta-aligarhi-shawl-guide) *(Groomswear Masterclass)*: A camera-ready Pakistani groom Nikah or Mehndi outfit eliminates sunlit kurta transparency, thigh seam tension, and slipping shawls through three controls: an ultra-thin pure cotton malmal or 60 GSM Habotai opacity front, a 4-panel parabolic U-curve Aligarhi pajama with concealed ankle zip, and hidden inner-shoulder silk snap tabs anchoring handloom Jamawar or Micro-Velvet 9000 shawls. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar crafts pre-shrunk 8-pound pure mulberry Boski with +0.35-inch left watch cuffs, 1.5–2.0-inch internal margins, and 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Overseas Winter Wedding Overcoat & Choga Blueprint: Sculpting Deep-Scye Micro-Velvet 9000 & Jamawar Coats That Layer Over Couture Without Crushing Zardozi](https://sartor.pk/blog/winter-wedding-velvet-choga-overcoat-couture-guide) *(Bridal Masterclass)*: An effective overseas Pakistani winter wedding overcoat (choga) layers over heavy couture without crushing zardozi by building +1.5 inches of over-sleeve scye armhole clearance, frictionless 60 GSM pure Habotai silk inner linings, and 360 GSM Micro-Velvet 9000 aligned strictly seedha rukh. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar embeds concealed slim thermal interlining, 1.5–2.0-inch internal margins, and logs layered 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
