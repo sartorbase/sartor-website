@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 82 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 83 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 82 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 83 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 82 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 83 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 82 Articles)
+## Published Masterclasses & Editorial Guides (All 83 Articles)
+
+- [The Banarsi Kadhwa Silk Saree Blueprint: Pre-Pleating Heavy Handloom Brocade Without Belly Bulk, Zari Chafing or Fall Puckering](https://sartor.pk/blog/banarsi-kadhwa-silk-saree-pre-pleated-tailoring-guide) *(Bridal Masterclass)*: A heavy handloom Banarsi Kadhwa silk saree drapes flat over the midsection without belly bulk, zari skin scratching, or hem rippling only when sculpted into tapered pre-pleats anchored to a 3-tier canvas waistband, backed cleanly across upper skin zones with 60 GSM pure Habotai silk, and weighted at the lower hem with a pre-shrunk cotton poplin hand-turpai fall. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar builds paired 100 GSM Katan silk Rigilene blouses with 1.5–2.0-inch side margins and 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Illusion & Keyhole-Back Bridal Choli Blueprint: Sculpting Tension-Free Silk Tulle, Concealed Hooks & Weighted Latkan Doris Without Gaping](https://sartor.pk/blog/illusion-keyhole-back-dori-bridal-choli-blouse-guide) *(Bridal Masterclass)*: An open keyhole or sheer illusion-back Pakistani bridal choli stays flush without gaping or exposing bra straps when spinal contour darts are hollowed into the rim, diagonal woven stay-tape anchors the curved cut, and structural bust tension runs strictly through concealed side zippers, lower 3-tier brass hooks, and an 8-bone Rigilene cup cage rather than tight nape doris. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar frames keyholes on 100 GSM Katan silk with 1.5–2.0-inch side seam margins and 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
