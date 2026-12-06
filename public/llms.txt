@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 84 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 85 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 84 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 85 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 84 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 85 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 84 Articles)
+## Published Masterclasses & Editorial Guides (All 85 Articles)
+
+- [The Bridal & Formal Sleeve Blueprint: Sculpting Bias Churidar Sleeves, Zero-Drag Bell Cuffs & Concealed Bicep Ease Over Heavy Zardozi](https://sartor.pk/blog/pakistani-bridal-sleeve-architecture-churidar-bell-cape-guide) *(Bridal Masterclass)*: Effortless Pakistani bridal churidar, fitted, and bell sleeves never split at the elbow or drag necklines when built with a high-cap anatomical sleeve head joined to a +1.5-inch deepened anterior scye, true 45-degree oorab bias forearm cutting paired with hidden 5-inch Habotai-backed wrist zippers, and hairline 3mm French seams on sheer silks. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar reserves 1.5–2.0-inch underarm bicep margins outside a 0.5-inch bullion buffer and logs arm dimensions via 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Junior & Kids' Wedding Couture Blueprint: Scratch-Free Silk Linings, Growth-Seam Margins & Sibling Dye-Lot Matching for Abroad Weddings](https://sartor.pk/blog/pakistani-kids-wedding-couture-sherwani-lehenga-tailoring-guide) *(Bridal Masterclass)*: Child-friendly Pakistani wedding and Eid couture keeps kids happy all evening without outgrowing outfits in one season by combining full malmal or 60 GSM Habotai silk inner seam enclosures, soft rounded resham, pearl and hammered gota trims, hidden 2-inch vertical hem growth tucks, and adjustable internal waistbands. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar cuts family sets from identical 100 GSM Katan silk or 8-pound Boski bolts, preserves 1.5–2.0-inch side allowances, and tracks growing 28-point profiles on app.sartor.pk under 10/30/30/30 milestones.
 
