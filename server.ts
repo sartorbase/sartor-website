@@ -59,8 +59,9 @@ app.use(async (req: Request, res: Response, next) => {
   const acceptHeader = req.headers.accept || '';
   const supportsWebp = acceptHeader.includes('image/webp');
 
-  if (/\.(jpe?g|png|webp)$/i.test(urlPath)) {
+  if (/\.(jpe?g|png|webp|ico|svg)$/i.test(urlPath)) {
     res.setHeader('Vary', 'Accept');
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
 
     // 1. If client supports WebP and requested JPG/PNG, try WebP first
@@ -88,7 +89,16 @@ app.use(async (req: Request, res: Response, next) => {
     for (const cand of directCandidates) {
       if (fs.existsSync(cand) && !fs.statSync(cand).isDirectory()) {
         const ext = path.extname(cand).toLowerCase();
-        const contentType = ext === '.webp' ? 'image/webp' : ext === '.png' ? 'image/png' : 'image/jpeg';
+        const contentType =
+          ext === '.webp'
+            ? 'image/webp'
+            : ext === '.png'
+              ? 'image/png'
+              : ext === '.svg'
+                ? 'image/svg+xml'
+                : ext === '.ico'
+                  ? 'image/x-icon'
+                  : 'image/jpeg';
         res.setHeader('Content-Type', contentType);
         return res.sendFile(cand, (err) => {
           if (err && !res.headersSent) next();
@@ -121,9 +131,14 @@ app.use(async (req: Request, res: Response, next) => {
       }
     }
   } else if (urlPath.startsWith('/assets/')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else if (urlPath.startsWith('/fonts/')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
   } else if (urlPath === '/sw.js') {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Service-Worker-Allowed', '/');
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
     const swPath = path.join(__dirname, 'dist', 'sw.js');
     if (fs.existsSync(swPath)) {
@@ -139,10 +154,34 @@ app.use(async (req: Request, res: Response, next) => {
   } else if (urlPath === '/manifest.webmanifest' || urlPath === '/manifest.json') {
     res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    const manifestPath = path.join(__dirname, 'dist', 'manifest.webmanifest');
-    if (fs.existsSync(manifestPath)) {
-      return res.sendFile(manifestPath);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    for (const manifestCandidate of [
+      path.join(__dirname, 'dist', 'manifest.webmanifest'),
+      path.join(__dirname, 'public', 'manifest.webmanifest'),
+    ]) {
+      if (fs.existsSync(manifestCandidate)) {
+        return res.sendFile(manifestCandidate);
+      }
     }
+    return res.json({
+      id: '/',
+      name: 'SARTOR Bespoke Atelier Lahore',
+      short_name: 'SARTOR',
+      description:
+        'Bespoke Pakistani women’s tailoring atelier in Moon Tower, Model Town, Lahore. Offline biometric measurement guide & fitting profiles.',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      background_color: '#0c0a09',
+      theme_color: '#0c0a09',
+      orientation: 'portrait',
+      categories: ['lifestyle', 'shopping'],
+      icons: [
+        { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    });
   }
 
   next();
@@ -159,7 +198,7 @@ app.use((req: Request, res: Response, next) => {
   const rawPathname = qIndex === -1 ? rawOriginalUrl : rawOriginalUrl.slice(0, qIndex);
   const search = qIndex === -1 ? '' : rawOriginalUrl.slice(qIndex);
 
-  // Never interfere with API routes, Next/Vite internals, static assets, or root machine files
+  // Never redirect API routes, Vite/Next internals, service worker, manifest, or static assets (prevents 308/CORS/SW failures)
   if (
     rawPathname.startsWith('/api/') ||
     rawPathname.startsWith('/_next/') ||
@@ -170,10 +209,16 @@ app.use((req: Request, res: Response, next) => {
     rawPathname.startsWith('/src/') ||
     rawPathname.startsWith('/node_modules/') ||
     rawPathname === '/sw.js' ||
+    rawPathname === '/manifest.webmanifest' ||
+    rawPathname === '/manifest.json' ||
     rawPathname.startsWith('/workbox-') ||
-    /\.(xml|txt|json|webmanifest|js|mjs|ts|tsx|css|map|webp|jpe?g|png|gif|svg|ico|woff2?|ttf|eot)$/i.test(rawPathname)
+    /\.(json|webmanifest|js|mjs|ts|tsx|css|map|webp|jpe?g|png|gif|svg|ico|woff2?|ttf|eot)$/i.test(rawPathname)
   ) {
-    // Still enforce www.sartor.pk -> https://sartor.pk on machine files (e.g. /sitemap.xml, /rss.xml, /robots.txt)
+    return next();
+  }
+
+  // Only enforce www.sartor.pk -> https://sartor.pk on SEO crawlable machine endpoints (/sitemap.xml, /rss.xml, /robots.txt, /llms*.txt)
+  if (/\.(xml|txt)$/i.test(rawPathname)) {
     const assetHost = ((req.headers['x-forwarded-host'] as string) || req.headers.host || '').split(',')[0].trim().split(':')[0].toLowerCase();
     if (assetHost === 'www.sartor.pk') {
       return res.redirect(301, `https://sartor.pk${rawOriginalUrl}`);
@@ -811,11 +856,17 @@ async function startServer() {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath, {
       index: false,
+      redirect: false,
       maxAge: '365d',
       immutable: true,
       setHeaders: (res, filePath) => {
         if (filePath.endsWith('.html')) {
           res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
+        } else if (filePath.endsWith('sw.js')) {
+          res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+          res.setHeader('Service-Worker-Allowed', '/');
+        } else if (/\.(js|css|webmanifest|webp|png|jpe?g|svg|ico|woff2?)$/i.test(filePath)) {
+          res.setHeader('Access-Control-Allow-Origin', '*');
         }
       },
     }));

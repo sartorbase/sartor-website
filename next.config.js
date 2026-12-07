@@ -4,35 +4,10 @@ const nextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
 
-  // Canonicalization & 301 Permanent Redirects
+  // Canonical Path Redirects (host/TLS canonicalization handled at edge domain router in 1 hop)
   async redirects() {
     return [
-      // 1. www to apex Canonicalization (https://www.sartor.pk -> https://sartor.pk)
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'www.sartor.pk',
-          },
-        ],
-        destination: 'https://sartor.pk/:path*',
-        permanent: true,
-      },
-      // 2. HTTP to HTTPS Redirection (Protocol Canonicalization via Edge Header)
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'header',
-            key: 'x-forwarded-proto',
-            value: 'http',
-          },
-        ],
-        destination: 'https://sartor.pk/:path*',
-        permanent: true,
-      },
-      // 3. Legacy /en locale prefix and /journal redirects
+      // Legacy /en locale prefix and /journal redirects
       {
         source: '/en',
         destination: '/',
@@ -53,7 +28,7 @@ const nextConfig = {
         destination: '/blog/:slug',
         permanent: true,
       },
-      // 4. Trailing Slash Normalization (Remove trailing slashes except for root)
+      // Trailing Slash Normalization (Remove trailing slashes except for root)
       {
         source: '/:path+/',
         destination: '/:path+',
@@ -62,7 +37,7 @@ const nextConfig = {
     ];
   },
 
-  // Security and SEO Header Configuration
+  // Security, CORS, SW, and SEO Header Configuration
   async headers() {
     return [
       {
@@ -91,11 +66,54 @@ const nextConfig = {
         ],
       },
       {
+        source: '/sw.js',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
+          },
+          {
+            key: 'Service-Worker-Allowed',
+            value: '/',
+          },
+        ],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/manifest+json; charset=utf-8',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+        ],
+      },
+      {
+        source: '/assets/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+        ],
+      },
+      {
         source: '/images/:path*',
         headers: [
           {
             key: 'Cache-Control',
             value: 'public, max-age=31536000, immutable',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
           },
         ],
       },

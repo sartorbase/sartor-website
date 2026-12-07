@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: '/',
   plugins: [
     tailwindcss(),
     react(),
@@ -17,7 +18,6 @@ export default defineConfig({
         'pwa-192x192.png',
         'pwa-512x512.png',
         'pwa-maskable-512x512.png',
-        'digital-measurements-guide.webp',
       ],
       manifest: {
         id: '/',
@@ -53,48 +53,70 @@ export default defineConfig({
         ],
       },
       workbox: {
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+        navigateFallback: null,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
-        globIgnores: ['**/*-640w.webp', '**/*-1080w.webp'],
+        globPatterns: [
+          'assets/*.{js,css}',
+          'index.html',
+        ],
+        globIgnores: [
+          '**/images/**',
+          '**/* *',
+          '**/*-640w.webp',
+          '**/*-1080w.webp',
+          '**/blog/**',
+          '**/blog.html',
+          '**/services/**',
+          '**/services.html',
+          '**/custom-bridal/**',
+          '**/custom-bridal.html',
+        ],
         runtimeCaching: [
           {
-            // Cache measurement guide images and service showcases offline
-            urlPattern: ({ url }) =>
-              /\.(?:png|jpg|jpeg|svg|webp|avif)$/i.test(url.pathname) ||
-              url.pathname === '/_next/image',
+            // Cache same-origin images lazily only on HTTP 200 (never opaque/redirected 308 responses)
+            urlPattern: ({ url, request }) =>
+              url.origin === self.location.origin &&
+              request.destination === 'image' &&
+              /\.(?:png|jpg|jpeg|svg|webp|avif|ico)$/i.test(url.pathname),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'sartor-images-cache',
+              cacheName: 'sartor-images-cache-v2',
               expiration: {
                 maxEntries: 120,
                 maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
               },
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
             },
           },
           {
-            // Navigation fallback for offline support
-            urlPattern: ({ request }) => request.mode === 'navigate',
+            // Network-first page navigation so fresh deployments & canonical URLs never serve stale chunk hashes
+            urlPattern: ({ url, request }) =>
+              request.mode === 'navigate' &&
+              url.origin === self.location.origin &&
+              !/\.(?:xml|txt|json|webmanifest|js|css|webp|png|jpe?g|svg|ico)$/i.test(url.pathname) &&
+              !url.pathname.startsWith('/api/'),
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'sartor-pages-cache',
-              networkTimeoutSeconds: 3,
+              cacheName: 'sartor-pages-cache-v2',
+              networkTimeoutSeconds: 4,
               expiration: {
-                maxEntries: 20,
+                maxEntries: 30,
                 maxAgeSeconds: 7 * 24 * 60 * 60, // 7 Days
               },
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
             },
           },
         ],
       },
       devOptions: {
-        enabled: true,
-        type: 'module',
+        enabled: false,
       },
     }),
   ],
