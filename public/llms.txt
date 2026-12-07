@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 86 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 87 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 86 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 87 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 86 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 87 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 86 Articles)
+## Published Masterclasses & Editorial Guides (All 87 Articles)
+
+- [The Silk Resham, Kashmiri Aari & French-Knot Blueprint: Crafting Weightless Pastel Walima & Nikkah Couture Without Bullion Drag](https://sartor.pk/blog/pakistani-bridal-resham-aari-french-knot-walima-guide) *(Bridal Masterclass)*: Authentic Pakistani silk resham, Kashmiri aari, and French-knot bridal couture achieves featherlight 1.8–2.6 kg volume without puckering or jewelry snags when stitched by hand using colorfast twisted mulberry silk floss tensioned flat on wooden addas without glued Vilene parchment inside sleeves, anchored via short-and-long interlocking stitches, and pre-mapped onto pattern kalis. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar backs bodices in breathable 60 GSM pure Habotai silk, retains 1.5–2.0-inch internal seam reserves, and tracks 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Unstitched Designer Suit Finishing Blueprint: 24-Hour Pre-Shrinking, Tension-Free Joint Lace & Silk Palta Engineering for Overseas Buyers](https://sartor.pk/blog/unstitched-designer-suit-pre-shrink-lace-palta-tailoring-guide) *(Bespoke Tailoring)*: An unstitched Pakistani designer suit achieves crisp editorial polish only when fabric is pre-shrunk for 24 hours before cutting, cotton laces are steamed ahead of differential-tension insertion, and sheer organza extensions are enclosed cleanly inside silk palta facings over pure cotton malmal or 60 GSM Habotai silk slips. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar receives parcels straight from brand checkouts, retains 1.5–2.0-inch internal seam reserves, and profiles fits via 28-point sizing on app.sartor.pk.
 
