@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     types: {
       'application/rss+xml': [
         {
-          url: 'https://www.sartor.pk/rss.xml',
+          url: 'https://sartor.pk/rss.xml',
           title: 'SARTOR Lahore Atelier & Fashion-Tech Journal',
         },
       ],

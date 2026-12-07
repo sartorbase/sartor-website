@@ -8,12 +8,14 @@ import rehypeSlug from 'rehype-slug';
 import { getPostBySlug, getAllPostSlugs, getRelatedPosts } from '../../../lib/mdx';
 import { WhatsAppButton } from '../../../components/WhatsAppButton';
 import { MeasurementLeadMagnet } from '../../../components/MeasurementLeadMagnet';
+import { BlogConversionBlock } from '../../../components/BlogConversionBlock';
 import { ArticleScrollProgress } from '../../../components/ArticleScrollProgress';
 import { RelatedArticlesSection } from '../../../components/RelatedArticlesSection';
 import { ArticleHeroImageViewer } from '../../../components/ArticleHeroImageViewer';
 import { BlogCommentsSection } from '../../../components/BlogCommentsSection';
 import { SaveForLaterButton } from '../../../components/SaveForLaterButton';
 import type { BlogPostData } from '../../../src/data/blogPosts';
+import { splitMarkdownAtMidpoint } from '../../../src/seo/blogConversionConfig';
 import {
   DEFAULT_BRIDAL_FALLBACK_IMAGE,
   sanitizeImageSrc,
@@ -52,25 +54,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const { title, excerpt, date, author, coverImage, tags } = post.frontmatter;
-  const canonicalUrl = `https://www.sartor.pk/blog/${slug}`;
+  const { title, metaTitle, description, excerpt, date, author, coverImage, tags } = post.frontmatter;
+  const effectiveTitle = (metaTitle || title).trim();
+  const safeMetaTitle = effectiveTitle.length <= 60 ? effectiveTitle : `${effectiveTitle.slice(0, 57).trimEnd()}...`;
+  const effectiveDescription = (description || excerpt || title).trim();
+  const safeDescription = effectiveDescription.length <= 160 ? effectiveDescription : `${effectiveDescription.slice(0, 157).trimEnd()}...`;
+  const canonicalUrl = `https://sartor.pk/blog/${slug}`;
   const canonicalCoverImage = toCanonicalSartorImageUrl(
     coverImage,
-    'https://www.sartor.pk',
+    'https://sartor.pk',
     DEFAULT_BRIDAL_FALLBACK_IMAGE
   );
 
   return {
-    title: `${title} | SARTOR Atelier Journal`,
-    description: excerpt,
+    title: safeMetaTitle,
+    description: safeDescription,
     authors: [{ name: author }],
     keywords: tags,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | SARTOR Atelier`,
-      description: excerpt,
+      title: safeMetaTitle,
+      description: safeDescription,
       type: 'article',
       url: canonicalUrl,
       publishedTime: date,
@@ -87,8 +93,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: title,
-      description: excerpt,
+      title: safeMetaTitle,
+      description: safeDescription,
       images: [canonicalCoverImage],
     },
     robots: {
@@ -108,6 +114,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  * Custom MDX Component mapping
  */
 const mdxComponents = {
+  // Downgrade any accidental in-body H1 so page maintains a single semantic H1 in the article header
+  h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h2 {...props} className="mt-10 mb-4 font-serif text-2xl sm:text-3xl font-bold text-stone-100" />
+  ),
   // Enhanced responsive images with inspection viewer, path sanitization & error boundary fallback
   img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
     if (typeof props.src !== 'string' || !props.src.trim()) return null;
@@ -167,6 +177,86 @@ export default async function BlogPostPage({ params }: PageProps) {
     content: p.content,
   }));
 
+  const canonicalUrl = `https://sartor.pk/blog/${slug}`;
+  const articleImageUrl = toCanonicalSartorImageUrl(
+    coverImage,
+    'https://sartor.pk',
+    DEFAULT_BRIDAL_FALLBACK_IMAGE
+  );
+  const effectiveDescription = (post.frontmatter.description || excerpt || title).trim();
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: effectiveDescription,
+    keywords: tags?.join(', '),
+    inLanguage: 'en',
+    image: {
+      '@type': 'ImageObject',
+      url: articleImageUrl,
+      width: 1200,
+      height: 675,
+    },
+    author: {
+      '@type': 'Person',
+      name: author || 'Abdul Ghaffar, Master Tailor',
+      jobTitle: 'Master Tailor & Cutting Master',
+      worksFor: {
+        '@type': 'ClothingStore',
+        '@id': 'https://sartor.pk/#localbusiness',
+        name: 'SARTOR Bespoke Atelier Lahore',
+        url: 'https://sartor.pk',
+      },
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://sartor.pk/#organization',
+      name: 'SARTOR Bespoke Atelier',
+      url: 'https://sartor.pk',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://sartor.pk/logo.webp',
+      },
+    },
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': 'https://sartor.pk/blog',
+      name: 'SARTOR Atelier Journal & Masterclasses',
+    },
+    datePublished: date,
+    dateModified: date || '2026-11-16',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://sartor.pk/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Journal',
+        item: 'https://sartor.pk/blog',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
   const faqSchema = faqs && faqs.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -185,6 +275,14 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* Dynamic Scroll Progress Indicator & Reading Status Tracker */}
       <ArticleScrollProgress readingTime={readingTime} title={title} />
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -307,70 +405,61 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       {/* MDX Body Content */}
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="prose prose-lg prose-invert prose-amber max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-stone-100 prose-p:text-stone-300 prose-p:leading-relaxed prose-li:text-stone-300 prose-strong:text-amber-200 prose-a:text-amber-400 prose-a:underline hover:prose-a:text-amber-300 prose-hr:border-stone-800">
-          <MDXRemote
-            source={post.content}
-            options={{
-              mdxOptions: {
-                rehypePlugins: [rehypeHighlight, rehypeSlug],
-              },
-            }}
-            components={mdxComponents}
-          />
-        </div>
+        {(() => {
+          const cleanedMdx = post.content.replace(/^\s*#\s+[^\n]+\r?\n+/, '');
+          const { before: mdxBeforeMid, after: mdxAfterMid } = splitMarkdownAtMidpoint(cleanedMdx);
+          const proseClass =
+            'prose prose-lg prose-invert prose-amber max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-stone-100 prose-p:text-stone-300 prose-p:leading-relaxed prose-li:text-stone-300 prose-strong:text-amber-200 prose-a:text-amber-400 prose-a:underline hover:prose-a:text-amber-300 prose-hr:border-stone-800';
 
-        {/* High-Converting Bottom CTA Card */}
-        <section className="mt-16 rounded-3xl border border-amber-500/40 bg-gradient-to-br from-stone-900 via-stone-900/90 to-amber-950/40 p-6 sm:p-10 shadow-2xl">
-          <div className="flex items-center gap-3 text-amber-400">
-            <span className="text-2xl">💎</span>
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
-              Sartor Bespoke Concierge
-            </span>
-          </div>
+          return (
+            <>
+              <div className={proseClass}>
+                <MDXRemote
+                  source={mdxBeforeMid}
+                  options={{
+                    mdxOptions: {
+                      rehypePlugins: [rehypeHighlight, rehypeSlug],
+                    },
+                  }}
+                  components={mdxComponents}
+                />
+              </div>
 
-          <h2 className="mt-3 font-serif text-2xl font-bold tracking-tight text-stone-100 sm:text-3xl">
-            Inspired by this article? Let&apos;s create your heirloom outfit.
-          </h2>
+              {mdxAfterMid && (
+                <BlogConversionBlock
+                  slug={slug}
+                  title={title}
+                  category={category}
+                  tags={tags}
+                  variant="mid"
+                />
+              )}
 
-          <p className="mt-3 text-sm sm:text-base text-stone-300 leading-relaxed">
-            Whether you need exact bridal lehenga tailoring, custom replica zardozi work, or luxury festive stitched ensembles delivered overseas via DHL Express, our master karigars are at your service.
-          </p>
+              {mdxAfterMid && (
+                <div className={proseClass}>
+                  <MDXRemote
+                    source={mdxAfterMid}
+                    options={{
+                      mdxOptions: {
+                        rehypePlugins: [rehypeHighlight, rehypeSlug],
+                      },
+                    }}
+                    components={mdxComponents}
+                  />
+                </div>
+              )}
+            </>
+          );
+        })()}
 
-          {/* Micro Trust Indicators */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 border-y border-stone-800/80 py-4 text-xs text-stone-300">
-            <div className="flex items-center gap-2">
-              <span className="text-amber-400 font-bold">✓</span>
-              <span>Live 4K Adda Frame Swatch</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-amber-400 font-bold">✓</span>
-              <span>2.5&quot; Inseam Fit Guarantee</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-amber-400 font-bold">✓</span>
-              <span>DHL Tracked Worldwide</span>
-            </div>
-          </div>
-
-          {/* Action CTAs */}
-          <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
-            <WhatsAppButton
-              sourceLocation={`article_cta_bottom_${slug}`}
-              message={`Hi Sartor, I just read your article "${title}" and would like to get a consultation and pricing estimate for a custom outfit.`}
-              variant="primary"
-              className="w-full sm:w-auto !py-3.5 !px-8 text-sm"
-            >
-              Start WhatsApp Consultation
-            </WhatsAppButton>
-
-            <Link
-              href="/custom-bridal"
-              className="w-full sm:w-auto text-center rounded-xl border border-stone-700 bg-stone-800/80 px-6 py-3.5 text-sm font-semibold text-stone-200 transition-colors hover:border-amber-400 hover:text-amber-300"
-            >
-              View 4-Step Milestone Process
-            </Link>
-          </div>
-        </section>
+        {/* Topic-Aware Bottom Conversion Block (WhatsApp + Measurement Flow + Upcoming Sartor App) */}
+        <BlogConversionBlock
+          slug={slug}
+          title={title}
+          category={category}
+          tags={tags}
+          variant="bottom"
+        />
 
         {/* Digital Measurement Profile Lead Magnet Banner */}
         <div className="mt-12">

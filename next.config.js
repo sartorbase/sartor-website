@@ -7,16 +7,16 @@ const nextConfig = {
   // Canonicalization & 301 Permanent Redirects
   async redirects() {
     return [
-      // 1. Apex to www Canonicalization (https://sartor.pk -> https://www.sartor.pk)
+      // 1. www to apex Canonicalization (https://www.sartor.pk -> https://sartor.pk)
       {
         source: '/:path*',
         has: [
           {
             type: 'host',
-            value: 'sartor.pk',
+            value: 'www.sartor.pk',
           },
         ],
-        destination: 'https://www.sartor.pk/:path*',
+        destination: 'https://sartor.pk/:path*',
         permanent: true,
       },
       // 2. HTTP to HTTPS Redirection (Protocol Canonicalization via Edge Header)
@@ -29,10 +29,31 @@ const nextConfig = {
             value: 'http',
           },
         ],
-        destination: 'https://www.sartor.pk/:path*',
+        destination: 'https://sartor.pk/:path*',
         permanent: true,
       },
-      // 3. Trailing Slash Normalization (Remove trailing slashes except for root)
+      // 3. Legacy /en locale prefix and /journal redirects
+      {
+        source: '/en',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/en/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/journal/:slug',
+        destination: '/blog/:slug',
+        permanent: true,
+      },
+      // 4. Trailing Slash Normalization (Remove trailing slashes except for root)
       {
         source: '/:path+/',
         destination: '/:path+',

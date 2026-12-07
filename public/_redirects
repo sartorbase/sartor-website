@@ -1,6 +1,20 @@
-# Netlify & Cloudflare Pages Redirects
-/sitemap.xml    /sitemap.xml    200
-/robots.txt     /robots.txt     200
-/blog           /blog.html      200
-/custom-bridal  /custom-bridal.html 200
-/blog/:slug     /blog/:slug.html 200
+# Netlify & Cloudflare Pages Canonical Redirects (https://sartor.pk)
+http://sartor.pk/*       https://sartor.pk/:splat  301!
+http://www.sartor.pk/*   https://sartor.pk/:splat  301!
+https://www.sartor.pk/*  https://sartor.pk/:splat  301!
+
+/en                      /                         301
+/en/*                    /:splat                   301
+/journal                 /blog                     301
+/journal/:slug           /blog/:slug               301
+
+/sitemap.xml             /sitemap.xml              200
+/rss.xml                 /rss.xml                  200
+/feed.xml                /feed.xml                 200
+/robots.txt              /robots.txt               200
+/llms.txt                /llms.txt                 200
+/llms-full.txt           /llms-full.txt            200
+/services                /services.html            200
+/blog                    /blog.html                200
+/custom-bridal           /custom-bridal.html       200
+/blog/:slug              /blog/:slug.html          200

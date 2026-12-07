@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { GoogleGenAI } from '@google/genai';
 import { ATELIER_SYSTEM_INSTRUCTION } from './src/constants/atelierPrompt';
 import { injectSeoIntoHtml, generateSitemapXml, generateRssFeedXml } from './src/server/seoRenderer';
+import { getBlogPostBySlug } from './src/data/blogPosts';
 
 dotenv.config();
 
@@ -147,12 +148,89 @@ app.use(async (req: Request, res: Response, next) => {
   next();
 });
 
-// Canonical 301 Redirect Middleware (www.sartor.pk -> https://sartor.pk matching canonical & sitemap)
+// Canonical 301 Redirect Middleware (single-hop HTTPS, apex non-www, /en/*, /journal/*, trailing slashes, legacy blog slugs)
 app.use((req: Request, res: Response, next) => {
-  const host = (req.headers.host || '').split(':')[0].toLowerCase();
-  if (host === 'www.sartor.pk') {
-    return res.redirect(301, `https://sartor.pk${req.originalUrl || req.url}`);
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return next();
   }
+
+  const rawOriginalUrl = req.originalUrl || req.url || '/';
+  const qIndex = rawOriginalUrl.indexOf('?');
+  const rawPathname = qIndex === -1 ? rawOriginalUrl : rawOriginalUrl.slice(0, qIndex);
+  const search = qIndex === -1 ? '' : rawOriginalUrl.slice(qIndex);
+
+  // Never interfere with API routes, Next/Vite internals, static assets, or root machine files
+  if (
+    rawPathname.startsWith('/api/') ||
+    rawPathname.startsWith('/_next/') ||
+    rawPathname.startsWith('/assets/') ||
+    rawPathname.startsWith('/images/') ||
+    rawPathname.startsWith('/fonts/') ||
+    rawPathname.startsWith('/@') ||
+    rawPathname.startsWith('/src/') ||
+    rawPathname.startsWith('/node_modules/') ||
+    rawPathname === '/sw.js' ||
+    rawPathname.startsWith('/workbox-') ||
+    /\.(xml|txt|json|webmanifest|js|mjs|ts|tsx|css|map|webp|jpe?g|png|gif|svg|ico|woff2?|ttf|eot)$/i.test(rawPathname)
+  ) {
+    // Still enforce www.sartor.pk -> https://sartor.pk on machine files (e.g. /sitemap.xml, /rss.xml, /robots.txt)
+    const assetHost = ((req.headers['x-forwarded-host'] as string) || req.headers.host || '').split(',')[0].trim().split(':')[0].toLowerCase();
+    if (assetHost === 'www.sartor.pk') {
+      return res.redirect(301, `https://sartor.pk${rawOriginalUrl}`);
+    }
+    return next();
+  }
+
+  const rawHost = ((req.headers['x-forwarded-host'] as string) || req.headers.host || '').split(',')[0].trim().toLowerCase();
+  const hostNoPort = rawHost.split(':')[0];
+  const isLocalHost = !hostNoPort || hostNoPort === 'localhost' || hostNoPort === '127.0.0.1' || hostNoPort === '0.0.0.0';
+  const proto = ((req.headers['x-forwarded-proto'] as string) || req.protocol || 'https').split(',')[0].trim().toLowerCase();
+
+  const needsHttps = isProd && !isLocalHost && proto === 'http';
+  const needsNonWww = hostNoPort === 'www.sartor.pk';
+
+  // Normalize path in a single pass so multi-rule requests redirect in 1 hop (never a chain)
+  let nextPath = rawPathname.replace(/\/{2,}/g, '/') || '/';
+
+  // 1. Old /en or /en/... locale prefix -> root paths
+  if (nextPath === '/en' || nextPath === '/en/') {
+    nextPath = '/';
+  } else if (/^\/en\//i.test(nextPath)) {
+    nextPath = nextPath.replace(/^\/en/i, '') || '/';
+  }
+
+  // 2. Legacy /journal and /journal/:slug -> /blog and /blog/:slug
+  if (nextPath === '/journal' || nextPath === '/journal/') {
+    nextPath = '/blog';
+  } else if (/^\/journal\//i.test(nextPath)) {
+    nextPath = nextPath.replace(/^\/journal/i, '/blog');
+  }
+
+  // 3. Strip trailing slash on non-root paths
+  if (nextPath.length > 1 && nextPath.endsWith('/')) {
+    nextPath = nextPath.replace(/\/+$/, '') || '/';
+  }
+
+  // 4. Legacy blog slug alias -> canonical post slug
+  const blogMatch = nextPath.match(/^\/blog\/([^/]+)$/i);
+  if (blogMatch) {
+    try {
+      const requestedSlug = decodeURIComponent(blogMatch[1]);
+      const matchedPost = getBlogPostBySlug(requestedSlug);
+      if (matchedPost && matchedPost.slug !== requestedSlug) {
+        nextPath = `/blog/${matchedPost.slug}`;
+      }
+    } catch {
+      // Malformed URI sequence; allow downstream handler to return 404 cleanly
+    }
+  }
+
+  const pathChanged = nextPath !== rawPathname;
+  if (needsHttps || needsNonWww || pathChanged) {
+    const targetOrigin = needsHttps || needsNonWww || hostNoPort === 'sartor.pk' ? 'https://sartor.pk' : '';
+    return res.redirect(301, `${targetOrigin}${nextPath}${search}`);
+  }
+
   next();
 });
 
@@ -524,17 +602,10 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
 
 app.get(['/rss.xml', '/feed.xml'], (req: Request, res: Response) => {
   try {
-    const rawProto = (req.headers['x-forwarded-proto'] as string) || req.protocol || 'https';
-    const proto = rawProto.split(',')[0].trim() || 'https';
-    const rawHost = (req.headers['x-forwarded-host'] as string) || req.get('host') || 'sartor.pk';
-    const safeHost = (rawHost.split(',')[0].trim() || 'sartor.pk').replace(/[^a-zA-Z0-9.:-]/g, '');
-    const baseUrl = `${proto === 'http' || proto === 'https' ? proto : 'https'}://${safeHost}`;
-
-    const rssXml = generateRssFeedXml(baseUrl, req.path);
+    const rssXml = generateRssFeedXml('https://sartor.pk', req.path);
     res.status(200).set({
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
-      'Vary': 'Host, X-Forwarded-Host, X-Forwarded-Proto',
       'X-Content-Type-Options': 'nosniff',
     }).send(rssXml);
   } catch (err) {

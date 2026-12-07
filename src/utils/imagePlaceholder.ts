@@ -105,12 +105,12 @@ export function sanitizeImageSrc(
 }
 
 /**
- * Converts any image path into a canonical absolute HTTPS URL on www.sartor.pk
+ * Converts any image path into a canonical absolute HTTPS URL on sartor.pk
  * for OpenGraph, Twitter Cards, and Schema.org structured metadata.
  */
 export function toCanonicalSartorImageUrl(
   rawSrc?: string | null,
-  canonicalOrigin: string = 'https://www.sartor.pk',
+  canonicalOrigin: string = 'https://sartor.pk',
   fallback: string = DEFAULT_BRIDAL_FALLBACK_IMAGE
 ): string {
   const sanitized = sanitizeImageSrc(rawSrc, fallback);

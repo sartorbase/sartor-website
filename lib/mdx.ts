@@ -10,12 +10,15 @@ export interface FAQItem {
 
 export interface PostFrontmatter {
   title: string;
+  metaTitle?: string;
+  description?: string;
   excerpt: string;
   date: string;
   author: string;
   slug?: string;
   tags: string[];
   coverImage?: string;
+  coverImageAlt?: string;
   category?: string;
   readingTime?: string;
   faqs?: FAQItem[];
@@ -70,12 +73,15 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 
   const frontmatter: PostFrontmatter = {
     title: (data.title as string) || 'Untitled Post',
-    excerpt: (data.excerpt as string) || '',
+    metaTitle: typeof data.metaTitle === 'string' && data.metaTitle.trim() ? data.metaTitle.trim() : undefined,
+    description: typeof data.description === 'string' && data.description.trim() ? data.description.trim() : undefined,
+    excerpt: (data.excerpt as string) || (data.description as string) || '',
     date: (data.date as string) || new Date().toISOString().split('T')[0],
     author: (data.author as string) || 'Sartor Master Atelier',
     slug: (data.slug as string) || decodedSlug,
     tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     coverImage: data.coverImage ? sanitizeImageSrc(String(data.coverImage)) : undefined,
+    coverImageAlt: typeof data.coverImageAlt === 'string' && data.coverImageAlt.trim() ? data.coverImageAlt.trim() : undefined,
     category: (data.category as string) || 'Bespoke Tailoring',
     readingTime: (data.readingTime as string) || estimateReadingTime(content),
     faqs: Array.isArray(data.faqs)

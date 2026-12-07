@@ -26,6 +26,7 @@ export interface BlogSearchGridProps {
 
 export const BlogPostGridSkeleton: React.FC<{ count?: number }> = ({ count = 4 }) => (
   <div
+    role="status"
     aria-busy="true"
     aria-label="Loading blog masterclasses"
     className="grid grid-cols-1 md:grid-cols-2 gap-8"

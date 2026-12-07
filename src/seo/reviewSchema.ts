@@ -70,13 +70,14 @@ export function buildLahoreReviewSchema(reviews: Testimonial[] = TESTIMONIALS) {
   return {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'ClothingStore'],
-    '@id': `${SITE_CONFIG.url}/#lahore-atelier-reviews`,
+    '@id': `${SITE_CONFIG.url}/#localbusiness`,
     name: 'SARTOR Bespoke Atelier Lahore',
     url: `${SITE_CONFIG.url}/`,
     telephone: `+${SITE_CONFIG.whatsapp.number}`,
+    email: 'contact@sartor.pk',
     priceRange: 'PKR 2,500 - PKR 1,250,000 | £22 - £4,500 | $28 - $6,200',
     image: `${SITE_CONFIG.url}/images/how-to-choose-a-good-tailor-in-lahore.jpg`,
-    inLanguage: [...DIASPORA_IN_LANGUAGE],
+    knowsLanguage: [...DIASPORA_IN_LANGUAGE, 'ur'],
     address: LAHORE_ATELIER_ADDRESS,
     geo: LAHORE_GEO_COORDINATES,
     sameAs: [
@@ -98,7 +99,7 @@ export function buildLahoreReviewSchema(reviews: Testimonial[] = TESTIMONIALS) {
       name: `${t.suitCrafted}${t.orderType ? ` — ${t.orderType}` : ''}`,
       reviewBody: t.quote,
       datePublished: parseReviewIsoDate(t.date),
-      inLanguage: [...DIASPORA_IN_LANGUAGE],
+      inLanguage: 'en',
       author: {
         '@type': 'Person',
         name: t.clientName,
@@ -108,9 +109,10 @@ export function buildLahoreReviewSchema(reviews: Testimonial[] = TESTIMONIALS) {
         },
       },
       itemReviewed: {
-        '@type': ['LocalBusiness', 'ClothingStore'],
-        '@id': `${SITE_CONFIG.url}/#lahore-location`,
-        name: 'SARTOR Bespoke Couture Atelier — Model Town, Lahore',
+        '@type': 'ClothingStore',
+        '@id': `${SITE_CONFIG.url}/#localbusiness`,
+        name: 'SARTOR Bespoke Atelier Lahore',
+        url: `${SITE_CONFIG.url}/`,
       },
       reviewRating: {
         '@type': 'Rating',

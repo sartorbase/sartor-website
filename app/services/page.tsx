@@ -18,8 +18,8 @@ import { WHATSAPP_INTL } from '../../lib/constants';
 import { SITE_CONFIG } from '../../src/config/site';
 
 export const metadata: Metadata = {
-  title: "Tailor Model Town Lahore | Lehenga & Saree Tailor Near Me | SARTOR Atelier",
-  description: "Searching for the best tailor in Model Town or lehenga and saree tailor near me? SARTOR provides luxury bespoke stitching in Lahore. 100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
+  title: "Bespoke Tailoring Services Model Town Lahore | SARTOR",
+  description: "Tailoring in Model Town, Lahore & worldwide: bridal lehengas, pre-pleated sarees, 16-kali kalidars, designer suits & sherwanis. Video fittings & DHL Express.",
   keywords: [
     "tailor model town",
     "lehenga tailoring near me",
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
     "pakistani dress stitching overseas",
   ],
   alternates: {
-    canonical: 'https://www.sartor.pk/services',
+    canonical: 'https://sartor.pk/services',
   },
   openGraph: {
-    title: "Tailor Model Town Lahore | Lehenga & Saree Tailor Near Me | SARTOR Atelier",
-    description: "Expert bespoke tailoring in Model Town, Lahore. Handcrafted bridal lehengas, saree blouses, 16-kali kalidars, and suits. Free Lahore pickup & worldwide DHL delivery.",
-    url: 'https://www.sartor.pk/services',
+    title: "Bespoke Tailoring Services Model Town Lahore | SARTOR",
+    description: "Tailoring in Model Town, Lahore & worldwide: bridal lehengas, pre-pleated sarees, 16-kali kalidars, designer suits & sherwanis. Video fittings & DHL Express.",
+    url: 'https://sartor.pk/services',
     siteName: 'SARTOR Bespoke Atelier Lahore',
     images: [
       {
-        url: 'https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
+        url: 'https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
         width: 1200,
         height: 630,
         alt: "SARTOR Bespoke Tailoring Services Model Town Lahore",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Tailor Model Town | Lehenga & Saree Tailor Near Me | SARTOR",
-    description: "Bespoke tailoring in Model Town Lahore. 100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping (3–5 Days).",
-    images: ['https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg'],
+    title: "Bespoke Tailoring Services Model Town Lahore | SARTOR",
+    description: "Tailoring in Model Town, Lahore & worldwide: bridal lehengas, pre-pleated sarees, 16-kali kalidars, designer suits & sherwanis. Video fittings & DHL Express.",
+    images: ['https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg'],
   },
 };
 

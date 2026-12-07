@@ -23,18 +23,24 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial })
         {/* Rating Header & Service Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-1">
-            {[...Array(fullStars)].map((_, i) => (
-              <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-            ))}
-            {hasHalfStar && (
-              <div className="relative w-3.5 h-3.5">
-                <Star className="w-3.5 h-3.5 text-stone-400/50" />
-                <div className="absolute inset-0 overflow-hidden w-1/2">
-                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+            <span
+              role="img"
+              aria-label={`Rated ${testimonial.rating.toFixed(1)} out of 5`}
+              className="inline-flex items-center gap-1"
+            >
+              {[...Array(fullStars)].map((_, i) => (
+                <Star key={i} aria-hidden="true" className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              ))}
+              {hasHalfStar && (
+                <div className="relative w-3.5 h-3.5" aria-hidden="true">
+                  <Star className="w-3.5 h-3.5 text-stone-400/50" />
+                  <div className="absolute inset-0 overflow-hidden w-1/2">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                  </div>
                 </div>
-              </div>
-            )}
-            <span className="ml-1.5 text-xs font-mono font-semibold text-amber-600">
+              )}
+            </span>
+            <span aria-hidden="true" className="ml-1.5 text-xs font-mono font-semibold text-amber-600">
               {testimonial.rating.toFixed(1)}
             </span>
           </div>

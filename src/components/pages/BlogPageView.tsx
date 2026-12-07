@@ -6,16 +6,15 @@ import {
   Clock,
   ArrowLeft,
   BookOpen,
-  MessageSquare,
 } from 'lucide-react';
 import { BLOG_POSTS, BlogPostData, getBlogPostBySlug, getRelatedPosts } from '../../data/blogPosts';
-import { buildWhatsAppLink } from '../../services/analytics';
 import {
   extractBlogSlug,
   navigateTo,
   normalizeRoutePath,
 } from '../../utils/navigation';
 import { MeasurementLeadMagnet } from '../organisms/MeasurementLeadMagnet';
+import { BlogConversionBlock } from '../organisms/BlogConversionBlock';
 import { ArticleScrollProgress } from '../molecules/ArticleScrollProgress';
 import { RelatedArticlesSection } from '../organisms/RelatedArticlesSection';
 import { BlogSearchGrid } from '../organisms/BlogSearchGrid';
@@ -24,6 +23,7 @@ import {
   stripMarkdownForPlainText,
   toAbsoluteSiteUrl,
 } from '../../seo/geoSchemas';
+import { splitMarkdownAtMidpoint } from '../../seo/blogConversionConfig';
 import {
   DEFAULT_BRIDAL_FALLBACK_IMAGE,
   sanitizeImageSrc,
@@ -84,7 +84,8 @@ export const BlogPageView: React.FC<BlogPageViewProps> = ({ slug }) => {
   useEffect(() => {
     if (!activePost || typeof document === 'undefined') return;
 
-    const pageTitle = `${activePost.title} | SARTOR Atelier`;
+    const pageTitle = (activePost.metaTitle && activePost.metaTitle.trim()) || activePost.title.slice(0, 60).trim();
+    const pageDescription = (activePost.description && activePost.description.trim()) || activePost.excerpt.slice(0, 160).trim();
     document.title = pageTitle;
 
     // Update meta description & social preview tags for SPA article navigation
@@ -104,15 +105,15 @@ export const BlogPageView: React.FC<BlogPageViewProps> = ({ slug }) => {
       el.setAttribute('content', value);
     };
 
-    setMetaTag('name', 'description', activePost.excerpt);
+    setMetaTag('name', 'description', pageDescription);
     setMetaTag('property', 'og:type', 'article');
     setMetaTag('property', 'og:title', pageTitle);
-    setMetaTag('property', 'og:description', activePost.excerpt);
+    setMetaTag('property', 'og:description', pageDescription);
     setMetaTag('property', 'og:image', articleImageUrl);
     setMetaTag('property', 'og:image:alt', activePost.coverImageAlt || activePost.title);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('name', 'twitter:title', pageTitle);
-    setMetaTag('name', 'twitter:description', activePost.excerpt);
+    setMetaTag('name', 'twitter:description', pageDescription);
     setMetaTag('name', 'twitter:image', articleImageUrl);
 
     let canonicalTag = document.querySelector('link[rel="canonical"]');
@@ -133,22 +134,29 @@ export const BlogPageView: React.FC<BlogPageViewProps> = ({ slug }) => {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: activePost.title,
-      description: activePost.excerpt,
+      description: pageDescription,
       keywords: activePost.tags?.join(', '),
       inLanguage: [...DIASPORA_IN_LANGUAGE],
-      image: articleImageUrl,
+      image: {
+        '@type': 'ImageObject',
+        url: articleImageUrl,
+        width: 1200,
+        height: 675,
+      },
       author: {
         '@type': 'Person',
         name: activePost.author || 'Abdul Ghaffar, Master Tailor',
         jobTitle: 'Master Tailor & Cutting Master',
         worksFor: {
           '@type': 'ClothingStore',
+          '@id': 'https://sartor.pk/#localbusiness',
           name: 'SARTOR Bespoke Atelier Lahore',
           url: 'https://sartor.pk',
         },
       },
       publisher: {
         '@type': 'Organization',
+        '@id': 'https://sartor.pk/#organization',
         name: 'SARTOR Bespoke Atelier',
         url: 'https://sartor.pk',
         logo: {
@@ -185,7 +193,6 @@ export const BlogPageView: React.FC<BlogPageViewProps> = ({ slug }) => {
     breadcrumbScript.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      inLanguage: [...DIASPORA_IN_LANGUAGE],
       itemListElement: [
         {
           '@type': 'ListItem',
@@ -260,14 +267,84 @@ export const BlogPageView: React.FC<BlogPageViewProps> = ({ slug }) => {
 
   // If viewing a single post
   if (activePost) {
-    const postWhatsAppMsg = `*SARTOR ATELIER JOURNAL ENQUIRY*
----------------------------------------
-Article: ${activePost.title}
-URL: https://sartor.pk/blog/${activePost.slug}
+    const cleanedMarkdown = activePost.content
+      .replace(/^\s*---[\s\S]*?---\s*/, '')
+      .replace(/^\s*#\s+[^\n]+\r?\n+/, '')
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+    const { before: markdownBeforeMid, after: markdownAfterMid } = splitMarkdownAtMidpoint(cleanedMarkdown);
 
-Assalam-o-Alaikum SARTOR Atelier,
-I read your tailoring guide and would like to consult on bespoke stitching and fabric pickup in Lahore.`;
-    const postWhatsAppUrl = buildWhatsAppLink(postWhatsAppMsg, 'blog_post');
+    const markdownComponents = {
+      p: (props: any) => {
+        const { children } = props;
+        if (
+          React.Children.count(children) === 1 &&
+          React.isValidElement(children) &&
+          (children.type === 'img' || (children.props as any)?.src)
+        ) {
+          return <>{children}</>;
+        }
+        return (
+          <p className="my-4 text-stone-300 leading-relaxed font-sans text-base sm:text-lg">
+            {children}
+          </p>
+        );
+      },
+      img: ({ src, alt }: any) => {
+        if (!src) return null;
+        const safeImgSrc = sanitizeImageSrc(String(src), DEFAULT_BRIDAL_FALLBACK_IMAGE);
+        return (
+          <ArticleHeroImageViewer
+            src={safeImgSrc}
+            fallbackSrc={DEFAULT_BRIDAL_FALLBACK_IMAGE}
+            alt={alt || activePost.title}
+            title={activePost.title}
+            slug={activePost.slug}
+            category={activePost.category}
+            readingTime={activePost.readingTime}
+            author={activePost.author}
+            className="my-8"
+          />
+        );
+      },
+      blockquote: ({ children }: any) => (
+        <blockquote className="my-6 p-6 rounded-2xl bg-stone-900/90 border-l-4 border-amber-500 border-stone-800 text-stone-200 shadow-lg font-sans not-italic">
+          {children}
+        </blockquote>
+      ),
+      table: ({ children }: any) => (
+        <div className="my-8 overflow-x-auto rounded-xl border border-stone-800 bg-stone-900/60 shadow-lg">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm font-sans">
+            {children}
+          </table>
+        </div>
+      ),
+      th: ({ children }: any) => (
+        <th className="py-3 px-4 bg-stone-850 text-amber-400 font-mono text-[11px] uppercase tracking-wider border-b border-stone-800">
+          {children}
+        </th>
+      ),
+      td: ({ children }: any) => (
+        <td className="py-3 px-4 border-b border-stone-800 text-stone-300">
+          {children}
+        </td>
+      ),
+      h1: ({ children }: any) => (
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-100 mt-12 mb-4 pb-2 border-b border-stone-850">
+          {children}
+        </h2>
+      ),
+      h2: ({ children }: any) => (
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-100 mt-12 mb-4 pb-2 border-b border-stone-850">
+          {children}
+        </h2>
+      ),
+      h3: ({ children }: any) => (
+        <h3 className="text-xl font-serif font-bold text-stone-200 mt-8 mb-3">
+          {children}
+        </h3>
+      ),
+      hr: () => <hr className="my-10 border-stone-800" />,
+    };
 
     return (
       <div className="min-h-screen bg-stone-950 text-stone-100 py-12 px-4 sm:px-6 lg:px-8">
@@ -357,82 +434,27 @@ I read your tailoring guide and would like to consult on bespoke stitching and f
             />
           )}
 
-          {/* Markdown Content with Editorial Component Styling */}
+          {/* Markdown Content with Editorial Component Styling & Non-Intrusive Mid-Article Conversion Block */}
           <article className="prose prose-invert prose-stone max-w-none prose-headings:font-serif prose-headings:font-bold prose-headings:text-stone-100 prose-p:text-stone-300 prose-p:leading-relaxed prose-li:text-stone-300 prose-strong:text-stone-100 prose-a:text-amber-400 prose-a:no-underline hover:prose-a:underline prose-table:text-sm prose-th:text-amber-400 prose-th:font-mono prose-th:bg-stone-900 prose-td:border-stone-800 prose-hr:border-stone-800">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                p: (props: any) => {
-                  const { children } = props;
-                  if (
-                    React.Children.count(children) === 1 &&
-                    React.isValidElement(children) &&
-                    (children.type === 'img' || (children.props as any)?.src)
-                  ) {
-                    return <>{children}</>;
-                  }
-                  return (
-                    <p className="my-4 text-stone-300 leading-relaxed font-sans text-base sm:text-lg">
-                      {children}
-                    </p>
-                  );
-                },
-                img: ({ src, alt }: any) => {
-                  if (!src) return null;
-                  const safeImgSrc = sanitizeImageSrc(String(src), DEFAULT_BRIDAL_FALLBACK_IMAGE);
-                  return (
-                    <ArticleHeroImageViewer
-                      src={safeImgSrc}
-                      fallbackSrc={DEFAULT_BRIDAL_FALLBACK_IMAGE}
-                      alt={alt || activePost.title}
-                      title={activePost.title}
-                      slug={activePost.slug}
-                      category={activePost.category}
-                      readingTime={activePost.readingTime}
-                      author={activePost.author}
-                      className="my-8"
-                    />
-                  );
-                },
-                blockquote: ({ children }) => (
-                  <blockquote className="my-6 p-6 rounded-2xl bg-stone-900/90 border-l-4 border-amber-500 border-stone-800 text-stone-200 shadow-lg font-sans not-italic">
-                    {children}
-                  </blockquote>
-                ),
-                table: ({ children }) => (
-                  <div className="my-8 overflow-x-auto rounded-xl border border-stone-800 bg-stone-900/60 shadow-lg">
-                    <table className="w-full text-left border-collapse text-xs sm:text-sm font-sans">
-                      {children}
-                    </table>
-                  </div>
-                ),
-                th: ({ children }) => (
-                  <th className="py-3 px-4 bg-stone-850 text-amber-400 font-mono text-[11px] uppercase tracking-wider border-b border-stone-800">
-                    {children}
-                  </th>
-                ),
-                td: ({ children }) => (
-                  <td className="py-3 px-4 border-b border-stone-800 text-stone-300">
-                    {children}
-                  </td>
-                ),
-                h2: ({ children }) => (
-                  <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-100 mt-12 mb-4 pb-2 border-b border-stone-850">
-                    {children}
-                  </h2>
-                ),
-                h3: ({ children }) => (
-                  <h3 className="text-xl font-serif font-bold text-stone-200 mt-8 mb-3">
-                    {children}
-                  </h3>
-                ),
-                hr: () => <hr className="my-10 border-stone-800" />,
-              }}
-            >
-              {activePost.content
-                .replace(/^\s*---[\s\S]*?---\s*/, '')
-                .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')}
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+              {markdownBeforeMid}
             </ReactMarkdown>
+
+            {markdownAfterMid && (
+              <BlogConversionBlock
+                slug={activePost.slug}
+                title={activePost.title}
+                category={activePost.category}
+                tags={activePost.tags}
+                variant="mid"
+              />
+            )}
+
+            {markdownAfterMid && (
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                {markdownAfterMid}
+              </ReactMarkdown>
+            )}
           </article>
 
           {/* Web Share API & Social Share Bar */}
@@ -461,30 +483,14 @@ I read your tailoring guide and would like to consult on bespoke stitching and f
             </div>
           </div>
 
-          {/* Final Call to Action */}
-          <div className="mt-12 p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-amber-950/40 via-stone-900 to-stone-950 border border-amber-500/30 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
-            <div>
-              <span className="text-xs uppercase font-mono text-amber-400 font-semibold tracking-widest block mb-1">
-                Ready to Experience Master Craftsmanship?
-              </span>
-              <h3 className="text-2xl font-serif font-bold text-stone-100">
-                Book Bespoke Tailoring in Lahore
-              </h3>
-              <p className="mt-2 text-stone-300 text-sm max-w-xl">
-                Have unstitched designer lawn, festive silks, or bridal fabric? Send your measurements or sample suit via free doorstep pickup across Lahore.
-              </p>
-            </div>
-
-            <a
-              href={postWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base flex items-center gap-3 transition-all shadow-xl shadow-emerald-950/60 shrink-0 cursor-pointer"
-            >
-              <MessageSquare className="w-5 h-5 fill-current" />
-              <span>Ask SARTOR on WhatsApp</span>
-            </a>
-          </div>
+          {/* Topic-Aware Bottom Conversion Block (WhatsApp + Measurement Flow + Upcoming Sartor App) */}
+          <BlogConversionBlock
+            slug={activePost.slug}
+            title={activePost.title}
+            category={activePost.category}
+            tags={activePost.tags}
+            variant="bottom"
+          />
 
           {/* Digital Measurement Profile Lead Magnet Banner */}
           <div className="mt-14">

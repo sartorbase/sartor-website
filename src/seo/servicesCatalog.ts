@@ -1,5 +1,4 @@
 import { SITE_CONFIG } from '../config/site';
-import { DIASPORA_IN_LANGUAGE } from './geoSchemas';
 
 export interface AtelierServiceItem {
   id: string;
@@ -188,9 +187,7 @@ export function buildIndividualServiceSchema(item: AtelierServiceItem, index?: n
     description: item.description,
     url: serviceUrl,
     mainEntityOfPage: `${SITE_CONFIG.url}/services`,
-    inLanguage: [...DIASPORA_IN_LANGUAGE],
     provider: { '@id': `${SITE_CONFIG.url}/#localbusiness` },
-    availableAtOrFrom: { '@id': `${SITE_CONFIG.url}/#lahore-location` },
     serviceOutput: item.features.join('; '),
     termsOfService: `${SITE_CONFIG.appUrl}`,
     areaServed: [
@@ -201,15 +198,11 @@ export function buildIndividualServiceSchema(item: AtelierServiceItem, index?: n
       { '@type': 'Country', name: 'Canada' },
       { '@type': 'Country', name: 'United Arab Emirates' },
     ],
-    additionalProperty: item.features.map((feature, featIdx) => ({
-      '@type': 'PropertyValue',
-      name: `Engineering Specification ${featIdx + 1}`,
-      value: feature,
-    })),
     offers: {
       '@type': 'Offer',
       url: serviceUrl,
       availability: 'https://schema.org/InStock',
+      availableAtOrFrom: { '@id': `${SITE_CONFIG.url}/#lahore-location` },
       priceCurrency: 'PKR',
       priceSpecification: {
         '@type': 'PriceSpecification',
@@ -244,8 +237,6 @@ export function buildServicesCatalogGraph(services: AtelierServiceItem[] = ATELI
         '@id': `${SITE_CONFIG.url}/services#offer-catalog`,
         name: 'SARTOR Lahore Bespoke Tailoring & Couture Service Catalog',
         url: `${SITE_CONFIG.url}/services`,
-        inLanguage: [...DIASPORA_IN_LANGUAGE],
-        provider: { '@id': `${SITE_CONFIG.url}/#localbusiness` },
         numberOfItems: services.length,
         itemListElement: services.map((svc, idx) => ({
           '@type': 'ListItem',

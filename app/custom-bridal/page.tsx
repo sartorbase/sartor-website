@@ -25,8 +25,8 @@ import { WHATSAPP_INTL } from '../../lib/constants';
 import { SITE_CONFIG } from '../../src/config/site';
 
 export const metadata: Metadata = {
-  title: "Custom Bridal Lehengas Lahore | Live Video Measurement Calls & Insured Worldwide Delivery | SARTOR",
-  description: "Commission bespoke Pakistani custom bridal lehengas with authentic hand-embroidered Zardozi on pure raw silk. 100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
+  title: "Custom Bridal Lehengas Lahore & Video Fittings | SARTOR",
+  description: "Commission bespoke Pakistani Zardozi bridal lehengas from Lahore. 28-pt digital sizing, baste-fit video checks, 2\" seam margins & 3–5 day DHL Express.",
   keywords: [
     "custom bridal lehengas",
     "live video measurement calls",
@@ -36,18 +36,18 @@ export const metadata: Metadata = {
     "zardozi bridal lehenga uk usa",
   ],
   alternates: {
-    canonical: 'https://www.sartor.pk/custom-bridal',
+    canonical: 'https://sartor.pk/custom-bridal',
   },
   openGraph: {
-    title: "Custom Bridal Lehengas | Live Video Measurement Calls & Insured Worldwide Delivery | SARTOR",
-    description: "Authentic Zardozi & Adda hand-embroidery on pure 80g/100g raw silk. Tailored to your exact fit with live video consultations and 3–5 day express worldwide delivery.",
+    title: "Custom Bridal Lehengas Lahore & Video Fittings | SARTOR",
+    description: "Commission bespoke Pakistani Zardozi bridal lehengas from Lahore. 28-pt digital sizing, baste-fit video checks, 2\" seam margins & 3–5 day DHL Express.",
     url: "https://sartor.pk/custom-bridal",
     siteName: "SARTOR Master Atelier Lahore",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://sartor.pk/images/barat-crimson-bridal.jpg",
+        url: "https://sartor.pk/images/royal-crimson-barat-lehenga-zardozi-architecture-guide.jpg",
         width: 1200,
         height: 630,
         alt: "SARTOR Bespoke Pakistani Bridal Couture - Handcrafted in Lahore",
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Bridal Lehengas | Live Video Measurement Calls & Insured Worldwide Delivery",
-    description: "100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
-    images: ["https://sartor.pk/images/barat-crimson-bridal.jpg"],
+    title: "Custom Bridal Lehengas Lahore & Video Fittings | SARTOR",
+    description: "Commission bespoke Pakistani Zardozi bridal lehengas from Lahore. 28-pt digital sizing, baste-fit video checks, 2\" seam margins & 3–5 day DHL Express.",
+    images: ["https://sartor.pk/images/royal-crimson-barat-lehenga-zardozi-architecture-guide.jpg"],
   },
 };
 

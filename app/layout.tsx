@@ -36,17 +36,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.sartor.pk'),
+  metadataBase: new URL('https://sartor.pk'),
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'SARTOR Atelier',
   },
   title: {
-    default: "SARTOR Bespoke Women's Tailoring & Luxury Couture Lahore",
-    template: "%s | SARTOR Atelier Lahore",
+    default: "Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR",
+    template: "%s",
   },
-  description: "Premier bespoke Pakistani women's tailoring atelier in Moon Tower, Model Town, Lahore. 100% Guaranteed Custom Fit via Guided Video Calls. Handcrafted bridal lehengas, 16-kali kalidars, sarees, and luxury pret. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
+  description: "Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.",
   applicationName: "SARTOR Bespoke Atelier",
   authors: [{ name: "Abdul Ghaffar, Master Tailor" }],
   generator: "Next.js",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     email: true,
   },
   alternates: {
-    canonical: 'https://www.sartor.pk',
+    canonical: 'https://sartor.pk/',
     types: {
       'application/rss+xml': [
         {
@@ -80,15 +80,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SARTOR Bespoke Women's Tailoring & Luxury Couture Lahore",
-    description: "Premier bespoke tailoring atelier in Model Town, Lahore. 100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
-    url: 'https://www.sartor.pk',
+    title: "Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR",
+    description: "Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.",
+    url: 'https://sartor.pk/',
     siteName: 'SARTOR Bespoke Atelier Lahore',
     locale: 'en_PK',
     type: 'website',
     images: [
       {
-        url: 'https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
+        url: 'https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
         width: 1200,
         height: 630,
         alt: "SARTOR Bespoke Women's Tailoring Atelier Lahore",
@@ -97,9 +97,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "SARTOR Bespoke Women's Tailoring & Luxury Couture Lahore",
-    description: "Premier bespoke tailoring atelier in Lahore. 100% Guaranteed Custom Fit via Guided Video Calls with Insured DHL Express (3–5 Days).",
-    images: ['https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg'],
+    title: "Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR",
+    description: "Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.",
+    images: ['https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg'],
   },
   robots: {
     index: true,
@@ -125,16 +125,17 @@ export const metadata: Metadata = {
 
 const jsonLdData = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'ClothingStore'],
   name: 'SARTOR Bespoke Tailoring Atelier',
-  image: 'https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
-  '@id': 'https://www.sartor.pk/#organization',
-  url: 'https://www.sartor.pk',
+  image: 'https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
+  '@id': 'https://sartor.pk/#localbusiness',
+  url: 'https://sartor.pk/',
   telephone: `+${SITE_CONFIG.whatsapp.number}`,
+  email: 'contact@sartor.pk',
   priceRange: '$$$$',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Moon Tower, Model Town',
+    streetAddress: 'Shop F-9, Moon Tower, Block 30-M, International Market, Model Town',
     addressLocality: 'Lahore',
     addressRegion: 'Punjab',
     postalCode: '54700',
@@ -183,8 +184,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
         {/* Resource Hints: Preconnect to Critical Origins to Shave Mobile Handshake Latency */}
-        <link rel="preconnect" href="https://www.sartor.pk" />
-        <link rel="dns-prefetch" href="https://www.sartor.pk" />
+        <link rel="preconnect" href="https://sartor.pk" />
+        <link rel="dns-prefetch" href="https://sartor.pk" />
         
         {/* Supabase API & CDN Storage Origin */}
         <link rel="preconnect" href="https://yrbsfbkjokmsdfppukeh.supabase.co" crossOrigin="anonymous" />

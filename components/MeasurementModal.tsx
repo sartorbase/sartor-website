@@ -24,12 +24,14 @@ export interface MeasurementModalProps {
   isOpen: boolean;
   onClose: () => void;
   source?: string;
+  defaultInterest?: string;
 }
 
 export const MeasurementModal: React.FC<MeasurementModalProps> = ({
   isOpen,
   onClose,
   source = 'lead_magnet_button',
+  defaultInterest = 'Bridal Lehenga & Couture',
 }) => {
   const [step, setStep] = useState<1 | 2>(1);
   const [loading, setLoading] = useState(false);
@@ -42,7 +44,7 @@ export const MeasurementModal: React.FC<MeasurementModalProps> = ({
     email: '',
     phone: '',
     city: '',
-    interest: 'Bridal Lehenga & Couture',
+    interest: defaultInterest,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -53,6 +55,10 @@ export const MeasurementModal: React.FC<MeasurementModalProps> = ({
       setLoading(false);
       setCountdown(6);
       setAutoRedirectActive(true);
+      setFormData((prev) => ({
+        ...prev,
+        interest: defaultInterest,
+      }));
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
@@ -61,7 +67,7 @@ export const MeasurementModal: React.FC<MeasurementModalProps> = ({
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [isOpen]);
+  }, [isOpen, defaultInterest]);
 
   // Handle ESC key
   useEffect(() => {
@@ -137,7 +143,7 @@ export const MeasurementModal: React.FC<MeasurementModalProps> = ({
         phone: formData.phone.trim(),
         city: formData.city,
         fitting_goal: formData.interest,
-        source: 'lead_magnet',
+        source: source || 'lead_magnet',
         created_at: new Date().toISOString(),
       });
     } catch (err) {

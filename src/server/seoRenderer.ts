@@ -24,6 +24,10 @@ import {
   LAHORE_REVIEW_SCHEMA_ID,
 } from '../seo/reviewSchema';
 import { DEFAULT_BRIDAL_FALLBACK_IMAGE, sanitizeImageSrc } from '../utils/imagePlaceholder';
+import {
+  renderSsrBlogConversionHtml,
+  splitMarkdownAtMidpoint,
+} from '../seo/blogConversionConfig';
 
 function escapeHtml(str: string): string {
   return str
@@ -427,7 +431,12 @@ function markdownToHtml(md: string): string {
     }
 
     if (trimmed.startsWith('# ')) {
-      htmlLines.push(`<h1 class="text-3xl sm:text-4xl font-serif font-bold text-stone-50 my-6 leading-tight">${formatInline(trimmed.slice(2))}</h1>`);
+      const hasH1Already = htmlLines.some((line) => line.startsWith('<h1'));
+      if (hasH1Already) {
+        htmlLines.push(`<h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100 mt-12 mb-5 pb-3 border-b border-stone-800/80 leading-snug tracking-tight">${formatInline(trimmed.slice(2))}</h2>`);
+      } else {
+        htmlLines.push(`<h1 class="text-3xl sm:text-4xl font-serif font-bold text-stone-50 my-6 leading-tight">${formatInline(trimmed.slice(2))}</h1>`);
+      }
       continue;
     }
     if (trimmed.startsWith('## ')) {
@@ -505,8 +514,22 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
     }
 
     const articleUrl = `https://sartor.pk/blog/${post.slug}`;
-    const pageTitle = `${post.title} | SARTOR Atelier`;
-    const renderedBody = markdownToHtml(post.content);
+    const pageTitle = (post.metaTitle && post.metaTitle.trim()) || post.title.slice(0, 60).trim();
+    const pageDescription = (post.description && post.description.trim()) || post.excerpt.slice(0, 160).trim();
+    const { before: ssrMdBefore, after: ssrMdAfter } = splitMarkdownAtMidpoint(post.content);
+    const ssrConversionInput = {
+      slug: post.slug,
+      title: post.title,
+      category: post.category,
+      tags: post.tags,
+    };
+    let renderedBody = ssrMdAfter
+      ? `${markdownToHtml(ssrMdBefore)}${renderSsrBlogConversionHtml(ssrConversionInput, 'mid')}${markdownToHtml(ssrMdAfter)}`
+      : markdownToHtml(ssrMdBefore);
+    if (!/<h1[\s>]/i.test(renderedBody)) {
+      renderedBody = `<h1 class="text-3xl sm:text-4xl font-serif font-bold text-stone-50 my-6 leading-tight">${escapeHtml(post.title)}</h1>\n${renderedBody}`;
+    }
+    const bottomConversionHtml = renderSsrBlogConversionHtml(ssrConversionInput, 'bottom');
 
     // Extract FAQs for Schema.org JSON-LD (plain text without raw markdown syntax)
     const faqMatches: { question: string; answer: string }[] = [];
@@ -551,22 +574,29 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: post.title,
-      description: post.excerpt,
+      description: pageDescription,
       keywords: post.tags?.join(', '),
       inLanguage: [...DIASPORA_IN_LANGUAGE],
-      image: articleImageUrl,
+      image: {
+        '@type': 'ImageObject',
+        url: articleImageUrl,
+        width: 1200,
+        height: 675,
+      },
       author: {
         '@type': 'Person',
         name: post.author || 'Abdul Ghaffar, Master Tailor',
         jobTitle: 'Master Tailor & Cutting Master',
         worksFor: {
           '@type': 'ClothingStore',
+          '@id': 'https://sartor.pk/#localbusiness',
           name: 'SARTOR Bespoke Atelier Lahore',
           url: 'https://sartor.pk',
         },
       },
       publisher: {
         '@type': 'Organization',
+        '@id': 'https://sartor.pk/#organization',
         name: 'SARTOR Bespoke Atelier',
         url: 'https://sartor.pk',
         logo: {
@@ -596,7 +626,6 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
     const breadcrumbsSchema = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      inLanguage: [...DIASPORA_IN_LANGUAGE],
       itemListElement: [
         {
           '@type': 'ListItem',
@@ -630,7 +659,7 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
 <meta name="geo.position" content="31.4826;74.3142" />
 <meta name="ICBM" content="31.4826, 74.3142" />
 <meta property="og:title" content="${escapeHtml(pageTitle)}" />
-<meta property="og:description" content="${escapeHtml(post.excerpt)}" />
+<meta property="og:description" content="${escapeHtml(pageDescription)}" />
 <meta property="og:image" content="${ogImage}" />
 <meta property="og:image:alt" content="${ogImageAlt}" />
 <meta property="og:url" content="${articleUrl}" />
@@ -640,7 +669,7 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
 <meta property="article:section" content="${escapeHtml(post.category || 'Bespoke Tailoring')}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
-<meta name="twitter:description" content="${escapeHtml(post.excerpt)}" />
+<meta name="twitter:description" content="${escapeHtml(pageDescription)}" />
 <meta name="twitter:image" content="${ogImage}" />
 <link rel="alternate" hreflang="x-default" href="${articleUrl}" />
 <link rel="alternate" hreflang="en-PK" href="${articleUrl}" />
@@ -652,7 +681,7 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
 
     let transformedHtml = baseHtml
       .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`)
-      .replace(/<meta[^>]*name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(post.excerpt)}" />`)
+      .replace(/<meta[^>]*name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(pageDescription)}" />`)
       .replace(/<meta\s+property="og:(?:title|description|image|image:alt|url|type)"\s+content="[^"]*"\s*\/?>\s*/gi, '')
       .replace(/<meta\s+name="twitter:(?:card|title|description|image)"\s+content="[^"]*"\s*\/?>\s*/gi, '')
       .replace(/<meta\s+name="(?:robots|googlebot|geo\.[^"]+|ICBM)"\s+content="[^"]*"\s*\/?>\s*/gi, '');
@@ -726,7 +755,7 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
       </section>
     ` : '';
 
-    transformedHtml = transformedHtml.replace('<div id="root"></div>', `<div id="root"><main class="max-w-3xl mx-auto px-4 py-12">${heroImageHtml}${renderedBody}${relatedSectionHtml}</main></div>`);
+    transformedHtml = transformedHtml.replace('<div id="root"></div>', `<div id="root"><main class="max-w-3xl mx-auto px-4 py-12">${heroImageHtml}${renderedBody}${bottomConversionHtml}${relatedSectionHtml}</main></div>`);
 
     return { status: 200, html: transformedHtml };
   }
@@ -808,6 +837,7 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
           position: idx + 1,
           name: p.title,
           url: `https://sartor.pk/blog/${p.slug}`,
+          item: `https://sartor.pk/blog/${p.slug}`,
         })),
       },
     };
@@ -879,8 +909,8 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
     const bridalServiceSchema = {
       '@context': 'https://schema.org',
       '@type': 'Service',
+      name: 'Bespoke Pakistani Bridal Lehenga & Zardozi Couture Tailoring',
       serviceType: 'Bespoke Pakistani Bridal Lehenga & Zardozi Couture Tailoring',
-      inLanguage: [...DIASPORA_IN_LANGUAGE],
       provider: { '@id': 'https://sartor.pk/#localbusiness' },
       areaServed: ['United States', 'United Kingdom', 'Canada', 'United Arab Emirates', 'Pakistan'],
       description: bridalDesc,
@@ -888,8 +918,11 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
       offers: {
         '@type': 'AggregateOffer',
         priceCurrency: 'USD',
-        lowPrice: '2000',
-        highPrice: '6200',
+        lowPrice: 2000,
+        highPrice: 6200,
+        offerCount: 3,
+        availability: 'https://schema.org/InStock',
+        url: bridalUrl,
       },
     };
     const bridalFaqSchema = {
@@ -927,7 +960,7 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
         </ul>
         <h2 class="text-2xl font-serif font-bold text-amber-400 mt-10 mb-4">Frequently Asked Questions</h2>
         ${bridalFaqs.map((f) => `<h3 class="text-lg font-serif font-semibold text-stone-100 mt-6 mb-2">${escapeHtml(f.q)}</h3><p class="text-stone-300">${escapeHtml(f.a)}</p>`).join('')}
-        <p class="mt-8 text-sm text-stone-400">Explore <a href="/services" class="text-amber-400 underline">all tailoring services</a>, <a href="/blog" class="text-amber-400 underline">60 tailoring masterclasses</a>, or book on <a href="https://wa.me/923320500904" class="text-emerald-400 underline">WhatsApp (+92 332 0500904)</a>.</p>
+        <p class="mt-8 text-sm text-stone-400">Explore <a href="/services" class="text-amber-400 underline">all tailoring services</a>, <a href="/blog" class="text-amber-400 underline">${BLOG_POSTS.length} tailoring masterclasses</a>, or book on <a href="https://wa.me/923320500904" class="text-emerald-400 underline">WhatsApp (+92 332 0500904)</a>.</p>
       </main>
     `;
 

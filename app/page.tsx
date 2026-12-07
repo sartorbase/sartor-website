@@ -34,8 +34,8 @@ export const revalidate = 86400; // Cache for 24 hours at Edge
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: "Pakistani Tailor & Bespoke Tailors Lahore | Express USA/UK/UAE Shipping | SARTOR",
-  description: "Master bespoke Pakistani tailor in Lahore. Handcrafted bridal lehengas, 16-kali kalidars, sarees, & luxury couture. 100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
+  title: "Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR",
+  description: "Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.",
   keywords: [
     "pakistani tailor",
     "bespoke tailors lahore",
@@ -47,16 +47,16 @@ export const metadata: Metadata = {
     "express pakistani tailor uk usa",
   ],
   alternates: {
-    canonical: 'https://www.sartor.pk',
+    canonical: 'https://sartor.pk/',
   },
   openGraph: {
-    title: "Pakistani Tailor & Bespoke Tailors Lahore | Express Worldwide Shipping | SARTOR",
-    description: "Master bespoke Pakistani tailor in Lahore. 100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
-    url: 'https://www.sartor.pk',
+    title: "Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR",
+    description: "Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.",
+    url: 'https://sartor.pk/',
     siteName: 'SARTOR Bespoke Atelier Lahore',
     images: [
       {
-        url: 'https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
+        url: 'https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
         width: 1200,
         height: 630,
         alt: "SARTOR Bespoke Pakistani Tailoring Lahore",
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Pakistani Tailor & Bespoke Tailors Lahore | SARTOR",
-    description: "100% Guaranteed Custom Fit via Guided Video Calls. Insured DHL Express Shipping to USA, UK, Canada & UAE (3–5 Days).",
-    images: ['https://www.sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg'],
+    title: "Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR",
+    description: "Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.",
+    images: ['https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg'],
   },
 };
 

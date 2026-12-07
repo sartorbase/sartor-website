@@ -8,16 +8,19 @@ import { SavedArticlesSection } from '../../components/SavedArticlesSection';
 import type { BlogPostData } from '../../src/data/blogPosts';
 
 export const metadata: Metadata = {
-  title: "Atelier Journal & Couture Guides | SARTOR Bespoke Lahore",
-  description: "Insights on luxury Pakistani bridal tailoring, zardozi embroidery craftsmanship, size measurement guides for overseas brides, and Lahore atelier updates.",
+  title: "Atelier Journal & Couture Masterclasses | SARTOR",
+  description: "Explore 87 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.",
+  alternates: {
+    canonical: "https://sartor.pk/blog",
+  },
   openGraph: {
-    title: "Atelier Journal & Couture Guides | SARTOR Bespoke Lahore",
-    description: "Insights on luxury Pakistani bridal tailoring, zardozi embroidery craftsmanship, size measurement guides for overseas brides, and Lahore atelier updates.",
+    title: "Atelier Journal & Couture Masterclasses | SARTOR",
+    description: "Explore 87 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.",
     type: "website",
     url: "https://sartor.pk/blog",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1200&q=80",
+        url: "https://sartor.pk/images/silk-organza-walima-gown-editorial-drape-uk-usa-guide.jpg",
         width: 1200,
         height: 630,
         alt: "Sartor Atelier Journal & Tailoring Guides",

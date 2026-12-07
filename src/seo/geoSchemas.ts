@@ -7,6 +7,8 @@ export interface DiasporaRegionSpec {
   languageTag: string;
   wikiUrl: string;
   currency: string;
+  minPrice: number;
+  maxPrice: number;
   transitDaysMin: number;
   transitDaysMax: number;
   customsNote: string;
@@ -51,36 +53,36 @@ export interface PrimaryRouteSeoMeta {
 
 export const PRIMARY_ROUTE_SEO: Record<'/' | '/services' | '/custom-bridal' | '/blog', PrimaryRouteSeoMeta> = {
   '/': {
-    title: 'Pakistani Tailor & Bespoke Tailors Lahore | Express USA/UK/UAE Shipping | SARTOR',
+    title: 'Pakistani Bespoke Tailor Lahore & Bridal Couture | SARTOR',
     description:
-      'Master bespoke Pakistani tailor at Model Town, Lahore led by Abdul Ghaffar. Handcrafted bridal lehengas, 16-kali kalidars, sarees, unstitched designer suits & custom groom sherwanis. 28-point digital measurements on app.sartor.pk, 2-inch seam margins & 3–5 day DHL Express shipping.',
+      'Master bespoke Pakistani tailor in Model Town, Lahore. Custom Zardozi bridal lehengas, sarees, suits & sherwanis. 28-pt sizing & 3–5 day DHL Express.',
     canonicalUrl: 'https://sartor.pk/',
     ogImage: 'https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
     ogImageAlt: 'SARTOR Bespoke Couture Atelier Lahore — Master Tailor Abdul Ghaffar',
     ogType: 'website',
   },
   '/services': {
-    title: 'Tailor Model Town Lahore | Lehenga, Saree & Bespoke Groom Sherwani Tailoring | SARTOR',
+    title: 'Bespoke Tailoring Services Model Town Lahore | SARTOR',
     description:
-      'Master bespoke tailoring in Model Town, Lahore & online worldwide: bridal lehengas, pre-pleated sarees, 16-kali kalidars, unstitched designer suits, and custom Jamawar groom sherwanis. Guided video fittings, 2-inch seam margins, and 3–5 day DHL Express shipping.',
+      'Tailoring in Model Town, Lahore & worldwide: bridal lehengas, pre-pleated sarees, 16-kali kalidars, designer suits & sherwanis. Video fittings & DHL Express.',
     canonicalUrl: 'https://sartor.pk/services',
     ogImage: 'https://sartor.pk/images/how-to-choose-a-good-tailor-in-lahore.jpg',
     ogImageAlt: 'Bespoke Pakistani Tailoring Disciplines & Rates — SARTOR Model Town Lahore',
     ogType: 'website',
   },
   '/custom-bridal': {
-    title: 'Custom Bridal Lehengas Lahore | Live Video Measurement Calls & Insured Worldwide Delivery | SARTOR',
+    title: 'Custom Bridal Lehengas Lahore & Video Fittings | SARTOR',
     description:
-      'Commission bespoke Pakistani custom bridal lehengas with authentic hand-embroidered Zardozi on pure raw silk. 28-point digital measurements, pre-closure baste-fit video checkpoints, 2-inch seam margins, and 10/30/30/30 escrow milestones with 3–5 day DHL Express shipping.',
+      'Commission bespoke Pakistani Zardozi bridal lehengas from Lahore. 28-pt digital sizing, baste-fit video checks, 2" seam margins & 3–5 day DHL Express.',
     canonicalUrl: 'https://sartor.pk/custom-bridal',
     ogImage: 'https://sartor.pk/images/royal-crimson-barat-lehenga-zardozi-architecture-guide.jpg',
     ogImageAlt: 'Bespoke Hand-Embroidered Pakistani Zardozi Bridal Lehenga — SARTOR Lahore',
     ogType: 'website',
   },
   '/blog': {
-    title: 'Atelier Journal & Couture Masterclasses | SARTOR Bespoke Lahore',
+    title: 'Atelier Journal & Couture Masterclasses | SARTOR',
     description:
-      'Explore 70 technical masterclasses by Master Tailor Abdul Ghaffar on Pakistani bridal lehengas, zardozi, groom sherwanis, remote video fittings, and bespoke tailoring for diaspora clients.',
+      'Explore 87 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.',
     canonicalUrl: 'https://sartor.pk/blog',
     ogImage: 'https://sartor.pk/images/silk-organza-walima-gown-editorial-drape-uk-usa-guide.jpg',
     ogImageAlt: 'SARTOR Atelier Journal & Pakistani Couture Masterclasses',
@@ -122,6 +124,8 @@ export const DIASPORA_REGIONS: DiasporaRegionSpec[] = [
     languageTag: 'en-GB',
     wikiUrl: 'https://en.wikipedia.org/wiki/United_Kingdom',
     currency: 'GBP',
+    minPrice: 22,
+    maxPrice: 4500,
     transitDaysMin: 3,
     transitDaysMax: 5,
     customsNote: 'Compliant export commercial invoicing structured around the £135 GBP customs threshold; 3–5 business day insured DHL Express transit.',
@@ -137,6 +141,8 @@ export const DIASPORA_REGIONS: DiasporaRegionSpec[] = [
     languageTag: 'en-US',
     wikiUrl: 'https://en.wikipedia.org/wiki/United_States',
     currency: 'USD',
+    minPrice: 28,
+    maxPrice: 6200,
     transitDaysMin: 3,
     transitDaysMax: 5,
     customsNote: 'Export documentation aligned with the $800 USD de minimis threshold; 3–5 business day insured DHL Express and FedEx Priority shipping.',
@@ -152,6 +158,8 @@ export const DIASPORA_REGIONS: DiasporaRegionSpec[] = [
     languageTag: 'en-CA',
     wikiUrl: 'https://en.wikipedia.org/wiki/Canada',
     currency: 'CAD',
+    minPrice: 38,
+    maxPrice: 8400,
     transitDaysMin: 3,
     transitDaysMax: 5,
     customsNote: 'Insured 3–5 business day DHL Express air cargo to Ontario, Alberta, and British Columbia with itemized handcrafted apparel documentation.',
@@ -167,6 +175,8 @@ export const DIASPORA_REGIONS: DiasporaRegionSpec[] = [
     languageTag: 'en-AE',
     wikiUrl: 'https://en.wikipedia.org/wiki/United_Arab_Emirates',
     currency: 'AED',
+    minPrice: 100,
+    maxPrice: 22800,
     transitDaysMin: 2,
     transitDaysMax: 3,
     customsNote: '2–3 business day express DHL priority transit to Dubai, Abu Dhabi, and Sharjah compliant with 1,000 AED customs thresholds.',
@@ -179,7 +189,7 @@ export const DIASPORA_REGIONS: DiasporaRegionSpec[] = [
 
 export function buildLahoreLocationSchema() {
   return {
-    '@type': ['Place', 'LocalBusiness', 'ClothingStore'],
+    '@type': ['LocalBusiness', 'ClothingStore'],
     '@id': 'https://sartor.pk/#lahore-location',
     name: 'SARTOR Bespoke Couture Atelier — Model Town, Lahore',
     alternateName: ['SARTOR Lahore Atelier', 'SARTOR Moon Tower Model Town'],
@@ -190,7 +200,6 @@ export function buildLahoreLocationSchema() {
     email: 'contact@sartor.pk',
     priceRange: 'PKR 2,500 - PKR 1,250,000 | £22 - £4,500 | $28 - $6,200',
     currenciesAccepted: 'PKR, GBP, USD, CAD, AED',
-    inLanguage: [...DIASPORA_IN_LANGUAGE],
     knowsLanguage: [...DIASPORA_IN_LANGUAGE, 'ur'],
     address: LAHORE_ATELIER_ADDRESS,
     geo: LAHORE_GEO_COORDINATES,
@@ -246,12 +255,7 @@ export function buildDiasporaServiceSchemas(pageUrl: string) {
     serviceType: 'Bespoke Pakistani Tailoring & Remote Bridal Couture',
     description: region.serviceDescription,
     url: pageUrl,
-    inLanguage: [
-      region.languageTag,
-      ...DIASPORA_IN_LANGUAGE.filter((lang) => lang !== region.languageTag),
-    ],
     provider: { '@id': 'https://sartor.pk/#localbusiness' },
-    availableAtOrFrom: { '@id': 'https://sartor.pk/#lahore-location' },
     audience: {
       '@type': 'Audience',
       audienceType: `Pakistani and South Asian Diaspora in ${region.countryName}`,
@@ -275,7 +279,14 @@ export function buildDiasporaServiceSchemas(pageUrl: string) {
     offers: {
       '@type': 'Offer',
       priceCurrency: region.currency,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: region.currency,
+        minPrice: region.minPrice,
+        maxPrice: region.maxPrice,
+      },
       availability: 'https://schema.org/InStock',
+      availableAtOrFrom: { '@id': 'https://sartor.pk/#lahore-location' },
       url: pageUrl,
       description: region.customsNote,
       shippingDetails: {
@@ -363,7 +374,6 @@ export function buildPrimaryBreadcrumbSchema(pageUrl: string) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     '@id': `${pageUrl}#breadcrumb`,
-    inLanguage: [...DIASPORA_IN_LANGUAGE],
     itemListElement: trailItems.map(({ position, name, item }) => ({
       '@type': 'ListItem',
       position,
