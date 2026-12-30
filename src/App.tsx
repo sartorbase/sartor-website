@@ -56,8 +56,10 @@ export function App() {
       routeKey === '/blog';
 
     if (!isPrimary) {
-      const primaryBcEl = document.getElementById('primary-breadcrumb-structured-data');
-      if (primaryBcEl) primaryBcEl.remove();
+      if (routeKey !== '/global-tailoring') {
+        const primaryBcEl = document.getElementById('primary-breadcrumb-structured-data');
+        if (primaryBcEl) primaryBcEl.remove();
+      }
       return;
     }
 

@@ -257,9 +257,39 @@ export const GlobalTailoringLandingPage: React.FC = () => {
       },
     });
 
+    const breadcrumbSchemaId = 'primary-breadcrumb-structured-data';
+    let breadcrumbEl = document.getElementById(breadcrumbSchemaId);
+    if (!breadcrumbEl) {
+      breadcrumbEl = document.createElement('script');
+      breadcrumbEl.id = breadcrumbSchemaId;
+      breadcrumbEl.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(breadcrumbEl);
+    }
+    breadcrumbEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': 'https://www.sartor.pk/global-tailoring#breadcrumb',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://www.sartor.pk/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Global Tailoring',
+          item: 'https://www.sartor.pk/global-tailoring',
+        },
+      ],
+    });
+
     return () => {
       const existing = document.getElementById(schemaId);
       if (existing) existing.remove();
+      const existingBreadcrumb = document.getElementById(breadcrumbSchemaId);
+      if (existingBreadcrumb) existingBreadcrumb.remove();
     };
   }, []);
 

@@ -38,9 +38,36 @@ export const metadata: Metadata = {
   },
 };
 
+const GLOBAL_BREADCRUMB_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': 'https://www.sartor.pk/global-tailoring#breadcrumb',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://www.sartor.pk/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Global Tailoring',
+      item: 'https://www.sartor.pk/global-tailoring',
+    },
+  ],
+};
+
 export default function GlobalTailoringPage() {
   return (
     <main className="min-h-screen bg-stone-950 text-stone-100">
+      <script
+        id="primary-breadcrumb-structured-data"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(GLOBAL_BREADCRUMB_SCHEMA),
+        }}
+      />
       <GlobalTailoringLandingPage />
     </main>
   );

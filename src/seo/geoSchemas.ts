@@ -324,6 +324,26 @@ export interface BreadcrumbTrailItem {
 
 export function getPrimaryBreadcrumbItems(pageUrl: string): BreadcrumbTrailItem[] {
   const cleanUrl = pageUrl.replace(/\/+$/, '');
+  if (
+    cleanUrl === 'https://sartor.pk/global-tailoring' ||
+    cleanUrl === 'https://www.sartor.pk/global-tailoring'
+  ) {
+    return [
+      {
+        position: 1,
+        name: 'Home',
+        item: 'https://www.sartor.pk/',
+        path: '/',
+      },
+      {
+        position: 2,
+        name: 'Global Tailoring',
+        item: 'https://www.sartor.pk/global-tailoring',
+        path: '/global-tailoring',
+      },
+    ];
+  }
+
   const baseItems: BreadcrumbTrailItem[] = [
     {
       position: 1,
@@ -367,13 +387,24 @@ export function getPrimaryBreadcrumbItems(pageUrl: string): BreadcrumbTrailItem[
   return baseItems;
 }
 
+function getBreadcrumbId(pageUrl: string): string {
+  const cleanUrl = pageUrl.replace(/\/+$/, '');
+  if (
+    cleanUrl === 'https://sartor.pk/global-tailoring' ||
+    cleanUrl === 'https://www.sartor.pk/global-tailoring'
+  ) {
+    return 'https://www.sartor.pk/global-tailoring#breadcrumb';
+  }
+  return `${pageUrl}#breadcrumb`;
+}
+
 export function buildPrimaryBreadcrumbSchema(pageUrl: string) {
   const trailItems = getPrimaryBreadcrumbItems(pageUrl);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    '@id': `${pageUrl}#breadcrumb`,
+    '@id': getBreadcrumbId(pageUrl),
     itemListElement: trailItems.map(({ position, name, item }) => ({
       '@type': 'ListItem',
       position,
@@ -396,7 +427,7 @@ export function buildLocationAndDiasporaGraph(pageUrl: string) {
         inLanguage: [...DIASPORA_IN_LANGUAGE],
         isPartOf: { '@id': 'https://sartor.pk/#website' },
         about: { '@id': 'https://sartor.pk/#lahore-location' },
-        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        breadcrumb: { '@id': getBreadcrumbId(pageUrl) },
         spatialCoverage: [
           { '@type': 'City', name: 'Lahore', containedInPlace: { '@type': 'Country', name: 'Pakistan' } },
           ...DIASPORA_REGIONS.map((r) => ({
