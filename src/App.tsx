@@ -12,6 +12,7 @@ import { BridalFaqSection } from './components/organisms/BridalFaqSection';
 import { TestimonialsSection } from './components/organisms/TestimonialsSection';
 import { BlogPageView } from './components/pages/BlogPageView';
 import { CustomBridalLandingPage } from './components/pages/CustomBridalLandingPage';
+import { GlobalTailoringLandingPage } from './components/pages/GlobalTailoringLandingPage';
 import { ServicesPageView } from './components/pages/ServicesPageView';
 import { extractBlogSlug, normalizeRoutePath } from './utils/navigation';
 import {
@@ -116,6 +117,11 @@ export function App() {
     // 1. Custom Bridal landing route
     if (cleanPath === '/custom-bridal') {
       return <CustomBridalLandingPage />;
+    }
+
+    // 1b. Global Bespoke Western Tailoring landing route
+    if (cleanPath === '/global-tailoring') {
+      return <GlobalTailoringLandingPage />;
     }
 
     // 2. Services directory route

@@ -104,6 +104,7 @@ export function generateSitemapXml(): string {
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily', lastmod: currentDate },
     { loc: `${baseUrl}/services`, priority: '0.9', changefreq: 'weekly', lastmod: currentDate },
     { loc: `${baseUrl}/custom-bridal`, priority: '0.9', changefreq: 'weekly', lastmod: currentDate },
+    { loc: `${baseUrl}/global-tailoring`, priority: '0.9', changefreq: 'weekly', lastmod: currentDate },
     { loc: `${baseUrl}/blog`, priority: '0.9', changefreq: 'daily', lastmod: currentDate },
   ];
 
@@ -1125,6 +1126,96 @@ export function injectSeoIntoHtml(baseHtml: string, pathname: string): { status:
       schemaTags: [homeFaqSchemaTag, homeReviewSchemaTag],
       schemas: [homeSpeakable],
     }).replace('<div id="root"></div>', `<div id="root">${homeSsrHtml}</div>`);
+
+    return { status: 200, html: transformedHtml };
+  }
+
+  if (cleanPath === '/global-tailoring') {
+    const globalTitle =
+      'Global Bespoke Tailoring | Custom Wool Coats, Blazers & Maxi Dresses | Sartor';
+    const globalDesc =
+      'Order custom-tailored wool coats, blazers, and maxi dresses made to your exact measurements. 50/50 milestone process with pre-dispatch video verification and express shipping to US, UK, Canada & Australia.';
+    const globalUrl = 'https://sartor.pk/global-tailoring';
+    const globalOgImage = 'https://sartor.pk/images/global-double-breasted-wool-coat.jpg';
+
+    const globalServiceSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Global Bespoke Western Tailoring',
+      serviceType: 'Custom Tailored Wool Coats, Blazers, Suits & Maxi Dresses',
+      url: globalUrl,
+      description: globalDesc,
+      provider: {
+        '@type': 'ClothingStore',
+        name: 'SARTOR Bespoke Atelier',
+        url: 'https://sartor.pk',
+        telephone: '+92 332 0500904',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Shop F-9, Moon Tower, Block 30-M, International Market, Model Town',
+          addressLocality: 'Lahore',
+          addressRegion: 'Punjab',
+          postalCode: '54700',
+          addressCountry: 'PK',
+        },
+      },
+      areaServed: [
+        { '@type': 'Country', name: 'United States' },
+        { '@type': 'Country', name: 'United Kingdom' },
+        { '@type': 'Country', name: 'Canada' },
+        { '@type': 'Country', name: 'Australia' },
+        { '@type': 'Country', name: 'United Arab Emirates' },
+      ],
+    };
+
+    const globalSsrHtml = `
+      <main class="max-w-5xl mx-auto px-4 py-12 text-stone-100">
+        <h1 class="text-4xl font-serif font-bold text-stone-100 mb-4">Bespoke Western Tailoring, Crafted to Your Exact Measurements</h1>
+        <p class="text-lg text-stone-300 mb-4">From Lahore&apos;s master atelier directly to your doorstep in the US, UK, Canada, and Australia. Precision tailoring for wool coats, structured blazers, and custom maxi dresses.</p>
+        <p class="text-sm text-stone-400 mb-8">Trusted by international clients worldwide &mdash; including completed bespoke dispatches to Australia.</p>
+        <h2 class="text-2xl font-serif font-bold text-amber-400 mt-10 mb-4">Signature Global Silhouettes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl bg-stone-900 border border-stone-800">
+            <h3 class="text-xl font-serif font-bold text-stone-100 mb-2">Double-Breasted Long Wool Coats</h3>
+            <p class="text-stone-300 text-sm">Structured shoulders, clean lapel proportions, full lining, and custom sleeve/hem lengths.</p>
+          </article>
+          <article class="p-6 rounded-2xl bg-stone-900 border border-stone-800">
+            <h3 class="text-xl font-serif font-bold text-stone-100 mb-2">Tailored Blazers &amp; Suits</h3>
+            <p class="text-stone-300 text-sm">Sharp modern cuts designed for workwear and formal occasions.</p>
+          </article>
+          <article class="p-6 rounded-2xl bg-stone-900 border border-stone-800">
+            <h3 class="text-xl font-serif font-bold text-stone-100 mb-2">Custom Maxi Dresses &amp; Evening Wear</h3>
+            <p class="text-stone-300 text-sm">Precision bodice fitting and drape tailored for tall, petite, or standard frames.</p>
+          </article>
+        </div>
+        <h2 class="text-2xl font-serif font-bold text-amber-400 mt-10 mb-4">How It Works &mdash; 3-Step 50/50 Milestone Process</h2>
+        <ol class="list-decimal ml-6 space-y-3 text-stone-300">
+          <li><strong>Step 1 &mdash; Design &amp; Digital Measurements:</strong> Share your reference photos and complete our guided measurement checklist (with an optional quick WhatsApp video check before cutting).</li>
+          <li><strong>Step 2 &mdash; 50% Deposit &amp; Master Crafting:</strong> A 50% milestone deposit locks in fabric sourcing and cutting by our master tailors. We build generous inner seam allowances (1&ndash;1.5 inches) so future tweaks are effortless.</li>
+          <li><strong>Step 3 &mdash; Visual Verification, Final 50% &amp; Express Dispatch:</strong> Review high-resolution photos and a tape-measure video of your finished garment before paying the remaining 50%. We then dispatch directly via express international courier with live tracking.</li>
+        </ol>
+        <h2 class="text-2xl font-serif font-bold text-amber-400 mt-10 mb-4">Why Clients Choose Sartor</h2>
+        <ul class="list-disc ml-6 space-y-2 text-stone-300">
+          <li>Pre-dispatch photo &amp; tape-measure approval</li>
+          <li>Express tracked international shipping (US, UK, Canada, Australia)</li>
+          <li>Built-in seam allowance buffer for easy local tailoring adjustments</li>
+        </ul>
+      </main>
+    `;
+
+    const transformedHtml = applyPageHead(baseHtml, {
+      title: globalTitle,
+      description: globalDesc,
+      url: globalUrl,
+      ogImage: globalOgImage,
+      ogImageAlt: 'Bespoke double-breasted wool coat crafted to exact measurements by Sartor',
+      schemas: [globalServiceSchema],
+    })
+      .replace(
+        /\s*"paymentAccepted"\s*:\s*"[^"]*"\s*,?/g,
+        ''
+      )
+      .replace('<div id="root"></div>', `<div id="root">${globalSsrHtml}</div>`);
 
     return { status: 200, html: transformedHtml };
   }

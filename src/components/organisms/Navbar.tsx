@@ -16,6 +16,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   const navLinks = [
     { label: 'Custom Bridal ($2k+)', href: '/custom-bridal', highlight: true },
+    { label: 'Global Tailoring', href: '/global-tailoring' },
     { label: 'Journal', href: '/blog' },
     { label: 'Stitching Rates', href: '/#pricing' },
     { label: 'Size Chart', href: '/#size-chart' },
@@ -76,13 +77,13 @@ Please guide me on stitching rates, timeframes, and doorstep fabric pickup in La
           <SartorLogo variant="navbar" />
         </a>
 
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-xs uppercase tracking-wider font-semibold text-stone-300">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-xs uppercase tracking-wider font-semibold text-stone-300">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(link.href, e)}
-              className={`transition-colors py-1 relative group ${
+              className={`whitespace-nowrap transition-colors py-1 relative group ${
                 link.highlight
                   ? 'text-amber-300 font-bold px-2.5 py-1 rounded-full bg-amber-950/60 border border-amber-500/40 hover:bg-amber-900/60'
                   : 'hover:text-amber-400'

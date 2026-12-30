@@ -38,6 +38,14 @@ async function buildStaticRoutes() {
   fs.writeFileSync(path.join(distDir, 'custom-bridal.html'), bridalSeo.html);
   console.log('Pre-rendered /custom-bridal/index.html & /custom-bridal.html');
 
+  // Pre-render /global-tailoring
+  const globalDir = path.join(distDir, 'global-tailoring');
+  fs.mkdirSync(globalDir, { recursive: true });
+  const globalSeo = injectSeoIntoHtml(baseHtml, '/global-tailoring');
+  fs.writeFileSync(path.join(globalDir, 'index.html'), globalSeo.html);
+  fs.writeFileSync(path.join(distDir, 'global-tailoring.html'), globalSeo.html);
+  console.log('Pre-rendered /global-tailoring/index.html & /global-tailoring.html');
+
   // Pre-render each blog post
   for (const post of BLOG_POSTS) {
     const postDir = path.join(blogDir, post.slug);

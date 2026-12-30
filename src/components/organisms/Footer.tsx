@@ -130,6 +130,16 @@ I would like to enquire about bespoke tailoring services and doorstep fabric col
                   <span className="text-xs font-mono text-amber-300 font-bold">$2,000+</span>
                 </a>
               </li>
+              <li>
+                <a
+                  href="/global-tailoring"
+                  onClick={(e) => handleLinkClick('/global-tailoring', e)}
+                  className="hover:text-amber-400 transition-colors flex items-center justify-between text-stone-200 font-medium"
+                >
+                  <span>Global Western Tailoring</span>
+                  <span className="text-xs font-mono text-emerald-400 font-semibold">US/UK/CA/AU</span>
+                </a>
+              </li>
             </ul>
           </div>
 
