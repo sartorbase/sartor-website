@@ -87,9 +87,8 @@ export const TestimonialsSection: React.FC = () => {
         <div className="text-center mb-6">
           <div className="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-stone-900 border border-amber-500/40 shadow-lg shadow-amber-950/20 text-xs sm:text-sm">
             <span
-              role="img"
               className="inline-flex items-center gap-0.5"
-              aria-label={`Rated ${summary.averageRating} out of 5`}
+              aria-hidden="true"
             >
               {[...Array(5)].map((_, i) => (
                 <Star key={i} aria-hidden="true" className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />

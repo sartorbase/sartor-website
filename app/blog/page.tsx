@@ -9,13 +9,13 @@ import type { BlogPostData } from '../../src/data/blogPosts';
 
 export const metadata: Metadata = {
   title: "Atelier Journal & Couture Masterclasses | SARTOR",
-  description: "Explore 87 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.",
+  description: "Explore 88 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.",
   alternates: {
     canonical: "https://sartor.pk/blog",
   },
   openGraph: {
     title: "Atelier Journal & Couture Masterclasses | SARTOR",
-    description: "Explore 87 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.",
+    description: "Explore 88 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.",
     type: "website",
     url: "https://sartor.pk/blog",
     images: [

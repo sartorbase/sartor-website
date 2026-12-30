@@ -82,7 +82,7 @@ export const PRIMARY_ROUTE_SEO: Record<'/' | '/services' | '/custom-bridal' | '/
   '/blog': {
     title: 'Atelier Journal & Couture Masterclasses | SARTOR',
     description:
-      'Explore 87 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.',
+      'Explore 88 bespoke tailoring masterclasses by Master Tailor Abdul Ghaffar on bridal lehengas, zardozi, sherwanis & remote video fittings.',
     canonicalUrl: 'https://sartor.pk/blog',
     ogImage: 'https://sartor.pk/images/silk-organza-walima-gown-editorial-drape-uk-usa-guide.jpg',
     ogImageAlt: 'SARTOR Atelier Journal & Pakistani Couture Masterclasses',

@@ -34,13 +34,15 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 87 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 88 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 87 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 88 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 87 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 88 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 87 Articles)
+## Published Masterclasses & Editorial Guides (All 88 Articles)
+
+- [Re-Engineering Your Mother's Vintage Pakistani Bridal Lehenga & Heirloom Saree: Restoring Aged Zardozi, Replacing Fragile Silk & Modernizing Silhouettes](https://sartor.pk/blog/restore-modernize-mothers-vintage-pakistani-bridal-lehenga-guide) *(Bridal Masterclass)*: Restoring a mother's vintage Pakistani bridal lehenga or heirloom saree safely starts with testing base silk tensile strength before touching seams. Rather than bleaching darkened antique zardozi or forcing modern darts into fragile 30-year-old fabric, Master Tailor Abdul Ghaffar at SARTOR Model Town Lahore performs non-destructive kora-dabka border and motif transfer onto fresh 100 GSM pure Katan raw silk, replaces dry-rotted linings with breathable 60 GSM pure Habotai silk, mounts heavy skirts onto 3-tier 280 GSM cotton canvas waistbands, re-drafts sculpted 8-bone German Rigilene cholis with +1.5-inch deepened anterior scye armholes, preserves 1.5–2.0-inch internal seam reserves, and tracks 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
 - [The Silk Resham, Kashmiri Aari & French-Knot Blueprint: Crafting Weightless Pastel Walima & Nikkah Couture Without Bullion Drag](https://sartor.pk/blog/pakistani-bridal-resham-aari-french-knot-walima-guide) *(Bridal Masterclass)*: Authentic Pakistani silk resham, Kashmiri aari, and French-knot bridal couture achieves featherlight 1.8–2.6 kg volume without puckering or jewelry snags when stitched by hand using colorfast twisted mulberry silk floss tensioned flat on wooden addas without glued Vilene parchment inside sleeves, anchored via short-and-long interlocking stitches, and pre-mapped onto pattern kalis. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar backs bodices in breathable 60 GSM pure Habotai silk, retains 1.5–2.0-inch internal seam reserves, and tracks 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
