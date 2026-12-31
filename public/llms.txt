@@ -34,13 +34,16 @@
 - [Home](https://sartor.pk/): Atelier overview, craftsmanship principles, and direct booking.
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 88 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Global Bespoke Tailoring](https://sartor.pk/global-tailoring): Custom-tailored double-breasted wool coats, structured blazers, and maxi dresses with 50/50 milestone process and express shipping to the US, UK, Canada, and Australia.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 89 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 88 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 89 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 88 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 89 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 88 Articles)
+## Published Masterclasses & Editorial Guides (All 89 Articles)
+
+- [The Double-Breasted Wool Coat Equation: Why Bespoke Overcoats Drape Like Architecture on Tall, Petite & Curvy Frames](https://sartor.pk/blog/bespoke-double-breasted-wool-coat-blazer-architecture-guide) *(Bespoke Tailoring)*: A bespoke double-breasted wool coat hangs effortlessly without collar gap, sleeve drag, or chest bowing because its 420–580 GSM pure wool melton or twill is cut to individual shoulder pitch, waist-break height, and deepened scye armhole geometry—never averaged from factory S/M/L blocks. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar builds floating horsehair chest canvases, breathable full linings, and 1.5–2.0-inch internal seam allowances, verified via pre-dispatch photos and tape-measure video under a 50/50 milestone process with express DHL/FedEx shipping to the US, UK, Canada, Australia, and UAE.
 
 - [Re-Engineering Your Mother's Vintage Pakistani Bridal Lehenga & Heirloom Saree: Restoring Aged Zardozi, Replacing Fragile Silk & Modernizing Silhouettes](https://sartor.pk/blog/restore-modernize-mothers-vintage-pakistani-bridal-lehenga-guide) *(Bridal Masterclass)*: Restoring a mother's vintage Pakistani bridal lehenga or heirloom saree safely starts with testing base silk tensile strength before touching seams. Rather than bleaching darkened antique zardozi or forcing modern darts into fragile 30-year-old fabric, Master Tailor Abdul Ghaffar at SARTOR Model Town Lahore performs non-destructive kora-dabka border and motif transfer onto fresh 100 GSM pure Katan raw silk, replaces dry-rotted linings with breathable 60 GSM pure Habotai silk, mounts heavy skirts onto 3-tier 280 GSM cotton canvas waistbands, re-drafts sculpted 8-bone German Rigilene cholis with +1.5-inch deepened anterior scye armholes, preserves 1.5–2.0-inch internal seam reserves, and tracks 28-point sizing on app.sartor.pk under 10/30/30/30 milestones.
 
