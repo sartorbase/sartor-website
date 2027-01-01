@@ -35,13 +35,15 @@
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
 - [Global Bespoke Tailoring](https://sartor.pk/global-tailoring): Custom-tailored double-breasted wool coats, structured blazers, and maxi dresses with 50/50 milestone process and express shipping to the US, UK, Canada, and Australia.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 90 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 91 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 90 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 91 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 90 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 91 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 90 Articles)
+## Published Masterclasses & Editorial Guides (All 91 Articles)
+
+- [The 45-Degree Bias Equation: Why Custom Evening Maxi Dresses Glide Without Clinging, Twisting, or Pooling at the Hem](https://sartor.pk/blog/bespoke-evening-maxi-dress-bias-cut-drape-architecture-guide) *(Bespoke Tailoring)*: A custom evening maxi dress glides smoothly down the body without hip clinging, spiraling seams, or dragging hems because its 19–22 momme pure silk charmeuse or matte crepe is cut strictly on a true 45-degree bias, hung under gravity for 24–48 hours before final hemming, and drafted with exact torso-break, armhole scye, and heel-drop measurements. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar finishes every dress with 1.5–2.0-inch internal seam allowances and verifies dimensions on video before dispatch under a transparent 50/50 milestone process with tracked DHL/FedEx express shipping to the US, UK, Canada, Australia, and UAE.
 
 - [The Blazer X-Drag Equation: Why Custom Women’s Power Suits Never Pull at the Button or Gap at the Waist](https://sartor.pk/blog/bespoke-womens-tailored-blazer-power-suit-architecture-guide) *(Bespoke Tailoring)*: A bespoke women's tailored blazer and suit eliminates horizontal button X-creases, lower-back trouser gaping, and stiff shoulder bulk by pairing 220–300 GSM Super 120s worsted wool with an individually drafted waist break, contoured high scye armhole, floating horsehair chest canvas, and parabolic trouser rise. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar builds 1.5–2.0-inch internal seam allowances and verifies finished measurements on video before dispatch under a transparent 50/50 milestone process with tracked DHL/FedEx express shipping to the US, UK, Canada, Australia, and UAE.
 
