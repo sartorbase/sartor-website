@@ -35,13 +35,15 @@
 - [Bespoke Tailoring Services](https://sartor.pk/services): Complete service directory, stitching disciplines, and transparent Lahore rates.
 - [Custom Bridal Couture](https://sartor.pk/custom-bridal): Bespoke bridal lehengas, video sizing calls, and overseas diaspora consultations.
 - [Global Bespoke Tailoring](https://sartor.pk/global-tailoring): Custom-tailored double-breasted wool coats, structured blazers, and maxi dresses with 50/50 milestone process and express shipping to the US, UK, Canada, and Australia.
-- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 89 technical couture, bridalwear, formalwear, and groomswear masterclasses.
+- [Atelier Journal & Masterclasses](https://sartor.pk/blog): All 90 technical couture, bridalwear, formalwear, and groomswear masterclasses.
 - [Digital Fitting Portal (Pre-Beta)](https://app.sartor.pk): Customer 28-point measurement logging and fitting profile portal.
-- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 89 masterclasses.
+- [Extended LLM Knowledge Base](https://sartor.pk/llms-full.txt): Comprehensive technical specifications, rates, FAQs, and full summaries of all 90 masterclasses.
 - [XML Sitemap](https://sartor.pk/sitemap.xml): Canonical URL directory for search and AI crawlers.
-- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 89 SARTOR couture masterclasses.
+- [RSS 2.0 Editorial Feed](https://sartor.pk/rss.xml): Real-time XML syndication feed of all 90 SARTOR couture masterclasses.
 
-## Published Masterclasses & Editorial Guides (All 89 Articles)
+## Published Masterclasses & Editorial Guides (All 90 Articles)
+
+- [The Blazer X-Drag Equation: Why Custom Women’s Power Suits Never Pull at the Button or Gap at the Waist](https://sartor.pk/blog/bespoke-womens-tailored-blazer-power-suit-architecture-guide) *(Bespoke Tailoring)*: A bespoke women's tailored blazer and suit eliminates horizontal button X-creases, lower-back trouser gaping, and stiff shoulder bulk by pairing 220–300 GSM Super 120s worsted wool with an individually drafted waist break, contoured high scye armhole, floating horsehair chest canvas, and parabolic trouser rise. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar builds 1.5–2.0-inch internal seam allowances and verifies finished measurements on video before dispatch under a transparent 50/50 milestone process with tracked DHL/FedEx express shipping to the US, UK, Canada, Australia, and UAE.
 
 - [The Double-Breasted Wool Coat Equation: Why Bespoke Overcoats Drape Like Architecture on Tall, Petite & Curvy Frames](https://sartor.pk/blog/bespoke-double-breasted-wool-coat-blazer-architecture-guide) *(Bespoke Tailoring)*: A bespoke double-breasted wool coat hangs effortlessly without collar gap, sleeve drag, or chest bowing because its 420–580 GSM pure wool melton or twill is cut to individual shoulder pitch, waist-break height, and deepened scye armhole geometry—never averaged from factory S/M/L blocks. At SARTOR Model Town Lahore, Master Tailor Abdul Ghaffar builds floating horsehair chest canvases, breathable full linings, and 1.5–2.0-inch internal seam allowances, verified via pre-dispatch photos and tape-measure video under a 50/50 milestone process with express DHL/FedEx shipping to the US, UK, Canada, Australia, and UAE.
 
